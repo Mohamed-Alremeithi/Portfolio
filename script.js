@@ -21,10 +21,48 @@ applyBindings(document.body,content);
 const root=document.getElementById('projects'),count=document.getElementById('count'),dialog=document.getElementById('detail');
 function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
 function makeTags(tags,container){container.replaceChildren(...tags.map(t=>node('span','tag',t)));}
-function openProject(p){document.getElementById('detailCategory').textContent=p.category;document.getElementById('detailTitle').textContent=p.title;document.getElementById('detailSummary').textContent=p.summary;document.getElementById('detailMethods').replaceChildren(...p.methods.map(t=>node('li','',t)));makeTags(p.tags,document.getElementById('detailTags'));document.getElementById('detailEvidence').textContent=p.evidence;document.getElementById('detailNotice').textContent=p.planned?'Reserved section — no completed work claimed.':p.verified?'':'Coursework prototype entry — confirm details and attach final artifacts before publishing.';document.getElementById('detailResults').textContent=p.results||'';document.getElementById('detailResultsSection').hidden=!p.results;document.getElementById('detailLinksSection').hidden=!(p.links||[]).some(l=>safeURL(l.url));renderLinks(document.getElementById('detailLinks'),p.links||[],false);dialog.showModal();}
-function render(filter){const visible=projects.filter(p=>filter==='all'||p.group===filter);root.replaceChildren();visible.forEach(p=>{const card=node('button','project');card.type='button';const top=node('div','project-top');top.append(node('span','category',p.category),node('span','',p.status || (p.planned?'PLANNED':'COURSEWORK')));const tags=node('div','tags');makeTags(p.tags,tags);const foot=node('div','project-foot');foot.append(node('span','',p.planned?'Reserved section':'Technical outline'),node('span','','View details ↗'));card.append(top,node('h3','',p.title),node('p','',p.summary),tags,foot);card.addEventListener('click',()=>openProject(p));root.append(card)});count.textContent=`${visible.length} ${visible.length===1?'entry':'entries'}`;}
-const filters=[...document.querySelectorAll('.filter')];filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(b.dataset.filter)}));render('all');
-dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+// Project selection and details use the original site's components and styles.
+function projectLinkURL(url){
+  try {const u=new URL(url);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}
+}
+function openProject(p){
+  document.getElementById('detailCategory').textContent=p.category+' / '+p.status;
+  document.getElementById('detailTitle').textContent=p.title;
+  document.getElementById('detailSummary').textContent=p.summary;
+  document.getElementById('detailMethods').replaceChildren(...(p.methods||[]).map(t=>node('li','',t)));
+  makeTags(p.tags||[],document.getElementById('detailTags'));
+  document.getElementById('detailRoleSection').hidden=!p.role;
+  document.getElementById('detailRole').textContent=p.role||'';
+  document.getElementById('detailLimitations').textContent=p.limitations||'Evaluation scope is pending review.';
+  const evidence=document.getElementById('detailLinks');evidence.replaceChildren();
+  for(const link of p.links||[]){
+    const url=projectLinkURL(link.url);if(!url)continue;
+    const a=node('a','',link.label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';evidence.append(a);
+  }
+  if(!evidence.children.length)evidence.append(node('span','',(p.evidenceType==='GitHub'?'GitHub repository':'Google Colab notebook')+' · link to be added'));
+  document.getElementById('detailEvidence').textContent=p.evidence||'';
+  dialog.showModal();dialog.scrollTop=0;
+}
+function matchingProjects(filter){
+  if(filter==='favorites')return (content.favoriteIds||[]).map(id=>projects.find(p=>p.id===id)).filter(Boolean);
+  return projects.filter(p=>filter==='all'||p.group===filter);
+}
+function render(filter){
+  const visible=matchingProjects(filter);root.replaceChildren();
+  visible.forEach(p=>{
+    const card=node('button','project');card.type='button';
+    const top=node('div','project-top');top.append(node('span','category',p.category),node('span','',p.status));
+    const tags=node('div','tags');makeTags(p.tags||[],tags);
+    const foot=node('div','project-foot');foot.append(node('span','',p.role?'Collaborative project':'Technical outline'),node('span','','View details ↗'));
+    card.append(top,node('h3','',p.title),node('p','',p.summary),tags,foot);
+    card.addEventListener('click',()=>openProject(p));root.append(card);
+  });
+  count.textContent=visible.length+' '+(visible.length===1?'entry':'entries');
+}
+const filters=[...document.querySelectorAll('#work .filter')];
+filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(b.dataset.filter)}));render('favorites');
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 const toggle=document.querySelector('.nav-toggle'),nav=document.getElementById('navlinks');toggle.addEventListener('click',()=>{const opened=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(opened))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
 // Illustrative geometry only, not an experimental result.
 const svg=document.getElementById('landscape'),ns='http://www.w3.org/2000/svg';
