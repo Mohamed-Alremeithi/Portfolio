@@ -27,6 +27,10 @@ window.PORTFOLIO_CONTENT = {
     }
   ],
   "about": {
+    "photo": {
+      "src": "assets/profile.webp",
+      "alt": "Portrait of Mohamed Alremeithi"
+    },
     "paragraphs": [
       "I study **Mathematics and Data Science at New York University**, with a particular interest in the mathematical structures underlying modern machine learning and deep learning.",
       "My academic training spans real analysis, linear algebra, probability, mathematical statistics, numerical analysis, and abstract algebra. On the computational side, I work with neural networks, language model adaptation, statistical learning, efficient retrieval, and model evaluation.",
@@ -91,7 +95,7 @@ window.PORTFOLIO_CONTENT = {
     "stack": [
       {
         "label": "Languages",
-        "value": "Python · C++ · Swift · JavaScript / TypeScript · SQL"
+        "value": "Python · C++ · Swift · JavaScript / TypeScript"
       },
       {
         "label": "ML / numerical",
@@ -103,15 +107,15 @@ window.PORTFOLIO_CONTENT = {
       },
       {
         "label": "Retrieval",
-        "value": "ChromaDB · Sentence Transformers · BM25 · HNSW · MMR"
+        "value": "ChromaDB · Sentence Transformers · BM25 · HNSW-inspired search · MMR"
       },
       {
         "label": "Evaluation",
-        "value": "BLEU / ROUGE · ROC-AUC · TTFT / ITL · Token Throughput · MMLU / GAIA / LLMPerf (familiarity) · Weights & Biases · SHAP · Fairlearn"
+        "value": "BLEU / ROUGE · ROC-AUC · TTFT / ITL · Token Throughput · MMLU / GAIA / LLMPerf (studied) · Weights & Biases · SHAP · Fairlearn"
       },
       {
         "label": "Infrastructure",
-        "value": "vLLM · GPU training (Including Data & Model parallelism) · NYU Greene HPC"
+        "value": "vLLM · GPU training · Data / model parallelism (concepts) · NYU Greene HPC"
       }
     ]
   },
@@ -747,8 +751,9 @@ window.PORTFOLIO_CONTENT = {
   ],
   "leadership": [
     {
-      "role": "PRESIDENT · STUDENT LEADERSHIP",
+      "role": "CO-FOUNDER & PRESIDENT · STUDENT LEADERSHIP",
       "organization": "UAE Society NYC",
+      "instagram": "https://www.instagram.com/uaesocietynyc/",
       "description": "A cross-campus community connecting Emirati students and young professionals in New York through cultural exchange, academic collaboration, and professional networking.",
       "highlights": [
         {
@@ -772,19 +777,15 @@ window.PORTFOLIO_CONTENT = {
     "links": [
       {
         "label": "GitHub",
-        "url": ""
-      },
-      {
-        "label": "LinkedIn",
-        "url": ""
+        "detail": "Mohamed-Alremeithi",
+        "icon": "github",
+        "url": "https://github.com/Mohamed-Alremeithi"
       },
       {
         "label": "Email",
-        "url": ""
-      },
-      {
-        "label": "CV",
-        "url": ""
+        "detail": "m.alremeithi@nyu.edu",
+        "icon": "email",
+        "url": "mailto:m.alremeithi@nyu.edu"
       }
     ],
     "copyright": "© 2026 Mohamed Alremeithi",
