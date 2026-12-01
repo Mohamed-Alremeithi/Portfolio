@@ -47,69 +47,71 @@ window.PORTFOLIO_CONTENT = {
         "label": "01 / THEORY",
         "symbol": "∀ ε > 0",
         "title": "Mathematics",
-        "description": "Proof-based reasoning, continuous and discrete structures, stochastic models, and numerical computation.",
+        "description": "Proof-based mathematics with an emphasis on the mathematical structures, statistical principles and numerical methods underlying machine learning and deep learning.",
         "tags": [
-          "Real analysis",
-          "Linear algebra",
-          "Probability",
-          "Math statistics",
-          "Abstract algebra",
-          "Numerical analysis"
+          "Linear & Abstract Algebra",
+          "Multivariable Calculus",
+          "Probability Theory",
+          "Mathematical Statistics",
+          "Real Analysis",
+          "Numerical Analysis"
         ]
       },
       {
         "label": "02 / STATISTICAL LEARNING",
         "symbol": "𝔼[ℓ(y, f(x))]",
         "title": "Machine learning",
-        "description": "Supervised learning, model selection, empirical evaluation, algorithmic fairness, and high-dimensional representations.",
+        "description": "My interest in machine learning lies in understanding how and why models learn, exploring their underlying mathematical structures, and translating that understanding into practice.",
         "tags": [
-          "Classification",
-          "Cross-validation",
-          "Fairness metrics",
-          "UMAP",
-          "Clustering",
-          "ANN search"
+          "Supervised Learning",
+          "Unsupervised Learning",
+          "Reinforcement Learning",
+          "Ensemble Methods",
+          "Clustering & Dimensionality Reduction",
+          "Representation Learning"
         ]
       },
       {
         "label": "03 / NEURAL SYSTEMS",
         "symbol": "∇_θ ℒ",
         "title": "Deep learning & LLMs",
-        "description": "Transformer-based models, parameter-efficient adaptation, preference optimization, quantization, and retrieval systems.",
+        "description": "Mathematical and computational foundations of deep learning, with an emphasis on neural network architectures, optimization, LLM post-training, efficient inference and applied AI systems.",
         "tags": [
-          "PyTorch",
-          "Transformers",
-          "LoRA / PEFT",
-          "DPO",
-          "INT8",
-          "RAG"
+          "CNN, RNN & Seq2Seq",
+          "Attention & Transformers",
+          "Fine-tuning (LoRA, PEFT)",
+          "RLHF (PPO) & DPO",
+          "Quantization",
+          "LLM Benchmarking",
+          "Semantic & Hybrid Retrieval (HNSW, BM25, MMR)",
+          "Agentic AI (ReAct, Tool Development)"
         ]
       }
     ],
     "stack": [
       {
         "label": "Languages",
-        "value": "Python · JavaScript / TypeScript (project tooling)"
+        "value": "Python · C++ · Swift · JavaScript / TypeScript · SQL"
       },
       {
         "label": "ML / numerical",
-        "value": "NumPy · pandas · scikit-learn · PyTorch"
+        "value": "PyTorch · scikit-learn · TensorFlow / Keras · NumPy · SciPy · pandas · UMAP · NetworkX"
       },
       {
         "label": "LLM tooling",
-        "value": "Hugging Face Transformers · TRL · PEFT · Unsloth · bitsandbytes"
+        "value": "Hugging Face Transformers · TRL · PEFT · Unsloth · bitsandbytes · LangChain"
       },
       {
         "label": "Retrieval",
-        "value": "ChromaDB · sentence-transformers · BM25 · HNSW"
+        "value": "ChromaDB · Sentence Transformers · BM25 · HNSW · MMR"
       },
       {
         "label": "Evaluation",
-        "value": "Fairlearn · SHAP · Weights & Biases · Matplotlib"
+        "value": "BLEU / ROUGE · ROC-AUC · TTFT / ITL · Token Throughput · MMLU / GAIA / LLMPerf (familiarity) · Weights & Biases · SHAP · Fairlearn"
       },
       {
         "label": "Infrastructure",
-        "value": "FastAPI · Next.js · Git · NYU Greene HPC · CUDA GPU workflows"
+        "value": "vLLM · GPU training (Including Data & Model parallelism) · NYU Greene HPC"
       }
     ]
   },
@@ -117,9 +119,9 @@ window.PORTFOLIO_CONTENT = {
     {
       "id": "dpo",
       "group": "dl",
-      "category": "LLM training · post-training",
+      "category": "LLM post-training · alignment",
       "title": "Preference Fine-Tuning of Qwen3-14B with DPO",
-      "summary": "Fine-tuned Qwen3-14B on pairs of preferred and rejected YouTube titles using Direct Preference Optimization (DPO). Used 4-bit model loading and LoRA adapters through Unsloth and TRL to train on an NVIDIA H100 without updating the base weights.",
+      "summary": "Fine-tuned Qwen3-14B on pairs of preferred and rejected YouTube titles using Direct Preference Optimization (DPO), an alternative to conventional PPO-based reinforcement learning from human feedback (RLHF). Used 4-bit model loading and LoRA adapters through Unsloth and TRL on an NVIDIA H100 without updating the base weights.",
       "tags": [
         "Qwen3",
         "DPO",
@@ -131,7 +133,7 @@ window.PORTFOLIO_CONTENT = {
       "methods": [
         "I used a dataset of YouTube-title preferences, where each prompt is paired with a preferred and a rejected title. This gives the training objective an explicit comparison between two responses to the same input.",
         "I loaded Qwen3-14B with 4-bit quantized base weights and attached rank-32 LoRA adapters to the query, key, value and output projections in attention, as well as the gate, up and down projections in the feed-forward blocks. Only the adapter parameters were optimized.",
-        "I configured TRL’s DPO trainer to favor chosen over rejected responses relative to a reference policy, with β = 0.15 and precomputed reference log probabilities. The objective operates directly on preference pairs rather than requiring a separately trained reward model.",
+        "I configured TRL’s DPO trainer to favor chosen over rejected responses relative to a reference policy, with β = 0.15 and precomputed reference log probabilities. DPO reformulates a KL-regularized RLHF objective as a preference-classification loss, avoiding a separately trained reward model and an explicit reinforcement learning loop.",
         "To manage training memory on an H100 GPU, I used gradient checkpointing, mixed precision and gradient accumulation. I inspected trainable parameter counts, logged training diagnostics and examined example generations."
       ],
       "limitations": "The original evaluation split fell back to the training split because the validation set was named valid. Independent preference evaluation is still required. Quantized parameter accounting also needs reconciliation before reporting trainable-parameter ratios. No quality or efficiency gains are claimed.",
@@ -795,7 +797,7 @@ window.PORTFOLIO_CONTENT = {
     },
     "expertise": {
       "title": "Areas of expertise",
-      "description": "Mathematical foundations, algorithmic reasoning, and hands-on implementation."
+      "description": "Mathematical foundations, applied machine learning and deep learning, from learning algorithms and neural architectures to LLM post-training, retrieval and inference."
     },
     "work": {
       "title": "Projects & experiments",
