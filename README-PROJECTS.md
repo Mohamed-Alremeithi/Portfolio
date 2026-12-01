@@ -14,7 +14,7 @@ Use Live Server to test locally, then commit to the branch, review the Vercel pr
 
 Every project includes `id`, `group`, `category`, `title`, `summary`, `tags`, `methods`, `limitations`, `evidence`, `links`, `role`, `status` and `evidenceType`. Supported groups are `dl`, `ml`, `systems`, and `math`. The `role` field is used for collaborative contributions; `null` means no separate role field is displayed.
 
-### Add evidence links
+### Add source code links
 
 Find the relevant project in `content.js` and edit its `links` array. For example:
 
@@ -25,7 +25,7 @@ Find the relevant project in `content.js` and edit its `links` array. For exampl
 ]
 ```
 
-Replace example URLs with your real links. Multiple links work; empty or invalid links are not clickable. The two existing team GitHub URLs are already present. All other projects have a placeholder until you add evidence. Public notebooks should be reviewed for secrets, course-sharing restrictions, and unverified experimental outputs.
+Replace example URLs with your real links. Multiple links work; empty or invalid links are not clickable. All 19 projects already have Colab or GitHub links. Public notebooks should be reviewed for secrets, course-sharing restrictions, and unverified experimental outputs.
 
 ### Results policy
 

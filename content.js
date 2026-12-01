@@ -118,8 +118,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "dpo",
       "group": "dl",
       "category": "LLM training · post-training",
-      "title": "Parameter-efficient preference optimization of Qwen3-14B",
-      "summary": "Implemented a DPO training pipeline using quantized model loading and low-rank adapters on an NVIDIA H100 GPU.",
+      "title": "Preference Fine-Tuning of Qwen3-14B with DPO",
+      "summary": "Fine-tuned Qwen3-14B on pairs of preferred and rejected YouTube titles using Direct Preference Optimization (DPO). Used 4-bit model loading and LoRA adapters through Unsloth and TRL to train on an NVIDIA H100 without updating the base weights.",
       "tags": [
         "Qwen3",
         "DPO",
@@ -129,13 +129,19 @@ window.PORTFOLIO_CONTENT = {
         "H100"
       ],
       "methods": [
-        "Configure rank-32 LoRA adapters across attention and MLP projection modules of a 4-bit-loaded Qwen3-14B model.",
-        "Train on chosen/rejected YouTube-title preference pairs using DPO, reference log-probability precomputation and gradient accumulation.",
-        "Log optimization diagnostics and compare example generations."
+        "I used a dataset of YouTube-title preferences, where each prompt is paired with a preferred and a rejected title. This gives the training objective an explicit comparison between two responses to the same input.",
+        "I loaded Qwen3-14B with 4-bit quantized base weights and attached rank-32 LoRA adapters to the query, key, value and output projections in attention, as well as the gate, up and down projections in the feed-forward blocks. Only the adapter parameters were optimized.",
+        "I configured TRL’s DPO trainer to favor chosen over rejected responses relative to a reference policy, with β = 0.15 and precomputed reference log probabilities. The objective operates directly on preference pairs rather than requiring a separately trained reward model.",
+        "To manage training memory on an H100 GPU, I used gradient checkpointing, mixed precision and gradient accumulation. I inspected trainable parameter counts, logged training diagnostics and examined example generations."
       ],
-      "limitations": "The original evaluation split reused training examples. Held-out preference evaluation must be repeated before reporting model quality.",
+      "limitations": "The original evaluation split fell back to the training split because the validation set was named valid. Independent preference evaluation is still required. Quantized parameter accounting also needs reconciliation before reporting trainable-parameter ratios. No quality or efficiency gains are claimed.",
       "evidence": "DL & LLMs · HW4 Problem 3 · cells 12, 17, 20–21, 32, 44–45",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1nwwgbWHhzUyaeBbnPl3OrhFbPMToGaoU"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -144,8 +150,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "inference",
       "group": "systems",
       "category": "Inference engineering · profiling",
-      "title": "LLM inference throughput and workload scaling",
-      "summary": "Implemented a vLLM benchmark harness for controlled synthetic request workloads with OPT-125M.",
+      "title": "LLM Inference Benchmarking with vLLM",
+      "summary": "Built a benchmarking tool for OPT-125M using vLLM to understand how inference workloads affect runtime. Varied the number of requests and input and output sequence lengths, measuring generation time and aggregate token throughput.",
       "tags": [
         "vLLM",
         "OPT-125M",
@@ -153,13 +159,19 @@ window.PORTFOLIO_CONTENT = {
         "Benchmarking"
       ],
       "methods": [
-        "Generate prompts with controlled token lengths and vary request count, input length and output token limits.",
-        "Time generation calls and count generated tokens and locally tokenized inputs.",
-        "Analyze workload-dependent aggregate throughput."
+        "I represented each request as a prompt with a target input length and output-token budget. A synthetic workload generator uses the tokenizer to construct prompts of controlled length, allowing request count and sequence length to be varied systematically.",
+        "I configured the vLLM engine for OPT-125M, exposing tensor parallelism, GPU memory utilization and the maximum number of batched tokens as configurable parameters. The harness submits groups of requests with deterministic sampling and a generation-token limit.",
+        "I timed the generation call separately from engine initialization, counted input tokens with the tokenizer and output tokens from generated sequences, and calculated aggregate token throughput as total processed tokens divided by elapsed time.",
+        "I organized workload sweeps into tabular records so that request volume, input length and generation limits could be studied independently. The focus is on measurement design and the computational behavior of inference, not a claimed runtime optimization."
       ],
-      "limitations": "Synthetic workloads; one timing per configuration, with no standardized warm-up. Submitted request counts are distinct from internal scheduling batches, and throughput counts input and output tokens together.",
+      "limitations": "Synthetic prompts, one recorded timing per configuration and no standardized warm-up limit comparability. The submitted request count is not necessarily vLLM’s internal batch size. The metric combines input and output tokens; separate prefill/decode measurements and repeated trials are needed for stronger claims.",
       "evidence": "DL & LLMs · HW4 Problem 2 · cells 9, 11, 14, 16, 18, 20–21",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1mhbUTWjeIhOh_H5I9mUSvYjNEFEtsEE6"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -168,8 +180,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "quant",
       "group": "systems",
       "category": "Numerical ML · model compression",
-      "title": "Simulated INT8 neural network quantization",
-      "summary": "Implemented quantization arithmetic for CNN weights and activations, including scale propagation, rounding, clipping and bias-scale handling.",
+      "title": "Simulated INT8 Quantization of a CNN",
+      "summary": "Implemented the arithmetic behind INT8 quantization in PyTorch using a CNN trained on CIFAR-10. The implementation handles weight scaling, activation profiling, requantization between layers and bias scaling explicitly, rather than relying on a quantization library.",
       "tags": [
         "PyTorch",
         "INT8 simulation",
@@ -177,13 +189,19 @@ window.PORTFOLIO_CONTENT = {
         "Numerical precision"
       ],
       "methods": [
-        "Train a small CNN on CIFAR-10; quantize weights via maximum-absolute-value scaling.",
-        "Profile activations with forward hooks on training samples and implement layerwise requantization.",
-        "Evaluate baseline and simulated quantized networks on the CIFAR-10 test set; investigate bias scaling separately."
+        "I started with a trained convolutional network and implemented symmetric maximum-absolute-value scaling for convolutional and fully connected weights. For a nonzero tensor W, I used s = 127 / max|W|, then rounded sW and clipped the values to the signed INT8 range. I handled the all-zero case separately.",
+        "I collected input and intermediate activation values using forward hooks on training samples. These profiles determine the initial input scale and the requantization scale at each subsequent layer, taking preceding weight and activation scales into account.",
+        "I constructed a quantized forward pass that rescales, rounds and clips intermediate values between layers. Forward pre-hooks check that inputs remain integer-valued and within the permitted range, making numerical assumptions explicit in the implementation.",
+        "I also studied a network with a final-layer bias, scaling that bias into the corresponding accumulator units and checking signed INT32 bounds. I set up separate CIFAR-10 test evaluations for baseline and quantized variants."
       ],
-      "limitations": "Simulated quantization: rounded values are stored in floating-point tensors and evaluated using floating-point layers. Actual integer-kernel execution, memory savings and hardware performance were not established.",
+      "limitations": "This is simulated quantization: integer-valued weights and activations remain in floating-point tensors, and layers use floating-point operations. Actual integer kernels, memory savings and hardware acceleration were not established. The bias experiment uses a separate model.",
       "evidence": "DL & LLMs · HW3 Problem 4 · cells 6, 13, 21–23, 26, 31–33, 35–42",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1R2d3xzBjxxYWyUahc-innNfGVaT28tmv"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -192,8 +210,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "hnsw",
       "group": "ml",
       "category": "Algorithms · vector search",
-      "title": "HNSW-inspired hierarchical proximity-graph search",
-      "summary": "Implemented layered proximity graphs and greedy nearest-neighbor traversal, with an exhaustive Euclidean search reference.",
+      "title": "Approximate Nearest-Neighbor Search with HNSW-Inspired Graphs",
+      "summary": "Built a layered proximity graph in NumPy and NetworkX to search for nearby vectors without exhaustively scanning the index at query time. Used random layer assignment and greedy Euclidean-distance traversal, with brute-force search as a reference.",
       "tags": [
         "NumPy",
         "NetworkX",
@@ -201,13 +219,19 @@ window.PORTFOLIO_CONTENT = {
         "Vector geometry"
       ],
       "methods": [
-        "Sample geometric-distribution layer assignments and connect each inserted vector to nearest existing nodes within its layers.",
-        "Implement greedy descent and track search paths across layers.",
-        "Compare nearest-neighbor agreement over random synthetic queries and explore the neighborhood-size parameter."
+        "I assigned each vector a random hierarchy height from a geometric distribution and represented each layer as a NetworkX graph. Higher layers contain fewer vectors, while the bottom layer contains the complete indexed set.",
+        "During insertion, I traversed existing graph neighbors using Euclidean distance and connected the inserted vector to nearby nodes within each of its layers. The final neighbor-selection step explicitly scans and sorts existing layer nodes.",
+        "For a query, I started at the top-layer entry point and repeatedly moved to a neighbor only when it reduced the distance to the query. I carried the resulting node into the next layer and recorded the traversal path for visualization and debugging.",
+        "I implemented exhaustive Euclidean nearest-neighbor search as a reference and designed a random-query experiment to investigate how the neighborhood-size parameter affects agreement with the exact search."
       ],
-      "limitations": "Small, low-dimensional synthetic experiment. Graph construction scans existing nodes rather than using canonical HNSW candidate traversal; production-scale behavior is not established.",
+      "limitations": "The index uses exhaustive layer-wise candidate selection rather than canonical HNSW construction and uses greedy single-neighbor traversal rather than a full candidate-queue search. Experiments use a small two-dimensional synthetic dataset; large-scale recall, build time and query latency remain unverified.",
       "evidence": "DL & LLMs · HW3 Problem 1 · cells 2, 5, 7, 9, 12, 20, 23",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1cZwlGjaoDdysLtc5O9pdwUDGRDsSg_Dd"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -216,8 +240,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "conformal",
       "group": "ml",
       "category": "Statistical ML · uncertainty",
-      "title": "Conformal prediction and calibrated uncertainty",
-      "summary": "Implemented split conformal classification and neural conformalized quantile regression with separate training, calibration and test sets.",
+      "title": "Uncertainty Quantification with Conformal Prediction",
+      "summary": "Applied split conformal prediction to image classification and implemented conformalized neural quantile regression in Keras. Used separate calibration and test sets to study prediction sets, interval coverage and width, including calibration across age groups.",
       "tags": [
         "Conformal prediction",
         "Quantile regression",
@@ -225,13 +249,19 @@ window.PORTFOLIO_CONTENT = {
         "Calibration"
       ],
       "methods": [
-        "Construct multiclass nonconformity scores from pretrained ResNet-152 predictions.",
-        "Fit a two-output quantile regression network with pinball loss on MEPS training data; fit preprocessing only on training data.",
-        "Compute conformal correction from held-out calibration scores; evaluate coverage and mean interval width on independent test observations. Explore age-group-specific calibration."
+        "For multiclass classification, I used saved pretrained ResNet-152 softmax probabilities and separated them into calibration and test sets. I defined the nonconformity score as one minus the probability assigned to the true class and used a finite-sample-adjusted calibration quantile to construct prediction sets.",
+        "For regression, I used the MEPS utilization target and trained a shared neural network with separate lower- and upper-quantile outputs using pinball loss. I split the data into training, calibration and test subsets, fitting the feature standardizer on training data only.",
+        "I calibrated the predicted intervals using the maximum of the lower-bound and upper-bound residuals on the calibration set. The resulting quantile correction adjusts both interval endpoints; evaluation considers empirical coverage together with mean interval width on held-out observations.",
+        "I extended the procedure to age-group-specific calibration and separately trained group models, investigating how the choice of calibration population changes the uncertainty-estimation problem."
       ],
-      "limitations": "Single experimental split and model run. Conformal coverage depends on exchangeability and the calibration procedure; conditional coverage and robustness under distribution shift are not established.",
+      "limitations": "The experiments use a single data split. Finite-sample marginal coverage is conditional on the assumptions of the conformal procedure, including exchangeability. Neither individual conditional coverage nor reliability under distribution shift is established.",
       "evidence": "Responsible Data Science · HW3 Questions 1–2 · cells 11–19, 27–34, 39–44",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1tVFJOSoHR3OyIS2oeHosYofTpebGthVo"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -240,8 +270,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "flan",
       "group": "dl",
       "category": "Sequence modeling · adaptation",
-      "title": "Full fine-tuning and LoRA adaptation of FLAN-T5",
-      "summary": "Implemented supervised full fine-tuning and parameter-efficient adaptation workflows for dialogue summarization.",
+      "title": "FLAN-T5 Fine-Tuning: Full Parameters vs. LoRA",
+      "summary": "Built two training workflows for dialogue summarization on DialogSum: full fine-tuning of FLAN-T5 and parameter-efficient fine-tuning with LoRA. Set up beam-search generation and ROUGE evaluation to examine the trade-offs between updating all model weights and training adapters.",
       "tags": [
         "FLAN-T5",
         "DialogSum",
@@ -250,13 +280,19 @@ window.PORTFOLIO_CONTENT = {
         "ROUGE"
       ],
       "methods": [
-        "Preprocess dialogue-summary pairs and configure sequence-to-sequence training.",
-        "Train rank-32 LoRA adapters on query and value projections and inspect trainable parameter counts.",
-        "Implement beam-search generation and ROUGE evaluation."
+        "I prepared DialogSum dialogue–summary pairs as supervised sequence-to-sequence examples, formatting each dialogue as a summarization instruction and tokenizing the target separately. Padding tokens in the targets are masked from the loss; training uses subsampled train and validation splits with a sequence-to-sequence data collator.",
+        "For full fine-tuning, I initialized a pretrained FLAN-T5 model and configured Hugging Face Trainer to update its parameters. For parameter-efficient adaptation, I attached rank-32 LoRA modules to the attention query and value projections and trained the adapters through a separate trainer.",
+        "I inspected the parameter counts to distinguish frozen base weights from trainable adapter weights. The two training configurations use different learning rates and epoch counts, so the experiment is a workflow comparison rather than a controlled ablation.",
+        "I implemented generation using beam search and a fixed output budget, then used human reference summaries and ROUGE evaluation to set up a comparison across model variants."
       ],
-      "limitations": "Checkpoint-saving and evaluation provenance need correction before model-quality comparisons can be reported.",
+      "limitations": "The PEFT save cell calls the full-model trainer, so checkpoint provenance must be corrected. A course-provided ROUGE table is not evidence of my own training runs. Performance comparisons require regenerated predictions from verified checkpoints and a consistent evaluation protocol.",
       "evidence": "DL & LLMs · HW4 Problem 1 · cells 30–36, 43–47, 52–59, 63, 70–74",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/11ReRmMBflN5OpOAnKGoKKTXArZVsP8l2"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -265,8 +301,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "election",
       "group": "systems",
       "category": "Applied LLM systems",
-      "title": "Multi-tool election analysis agent",
-      "summary": "Co-developed a domain-specific LLM analyst with structured data tools, web retrieval, orchestration strategies and an evaluation harness.",
+      "title": "Multi-Tool LLM Agent for Election Analysis",
+      "summary": "Co-developed an LLM agent that answers election-related questions using structured data and web search. Built time-aware search tools, the FastAPI bridge and the Next.js interface for a system designed to explore different approaches to tool routing.",
       "tags": [
         "FastAPI",
         "Next.js",
@@ -275,11 +311,12 @@ window.PORTFOLIO_CONTENT = {
         "RAG"
       ],
       "methods": [
-        "Implement web-search and operational web-search tools, including retrieval and temporal query handling.",
-        "Build the Next.js frontend and FastAPI bridge; co-write the milestone paper.",
-        "Team system includes single-pass, retrieval-only, fixed-routing and dynamic-routing configurations, with a plan-and-execute implementation."
+        "My web-search implementation separates time-sensitive news queries from general fact lookups. I added temporal-intent detection, query normalization and alternative search queries so that the retrieval path can respond to the information requested.",
+        "For recent-news queries, I implemented RSS parsing, publication-date filtering and relevance ranking using query terms. General search uses DuckDuckGo and Wikipedia retrieval paths, with fallback behavior and formatted source information.",
+        "I developed the Next.js frontend and FastAPI bridge. The API defines structured request and response models and exposes the agent through a chat endpoint, including response content and chart references, separating the user interface from the Python agent backend.",
+        "The wider team system integrates structured election-data querying, retrieval and tool-based reasoning. It implements multiple orchestration configurations, including fixed routing, dynamic ReAct-style routing and plan-and-execute, with a shared benchmark framework for comparing them."
       ],
-      "limitations": "Team-level benchmark documentation and saved outputs need reconciliation before publishing performance claims. Individual contributions are identified separately.",
+      "limitations": "The orchestration and benchmark are team-level work. Repository benchmark documentation conflicts with saved evaluation outputs; no benchmark percentages are reported. The system’s answers depend on the reliability and completeness of its tools and source data.",
       "evidence": "Election Agent repository · README member contributions, tools, API and benchmark source",
       "links": [
         {
@@ -295,8 +332,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "cosmic",
       "group": "ml",
       "category": "Applied ML",
-      "title": "Semantic news exploration and narrative clustering",
-      "summary": "Co-authored a full-stack news exploration system combining semantic embeddings, projection, unsupervised clustering and diversified retrieval.",
+      "title": "Semantic News Clustering and Exploration",
+      "summary": "Co-developed a news exploration application that maps articles by meaning rather than keywords alone. The team combined sentence embeddings and ChromaDB with PCA, UMAP, clustering and diverse article retrieval, exposing the pipeline through an interactive interface.",
       "tags": [
         "Sentence Transformers",
         "PCA",
@@ -306,11 +343,12 @@ window.PORTFOLIO_CONTENT = {
         "ChromaDB"
       ],
       "methods": [
-        "Team pipeline supports UMAP, t-SNE and SVD-based PCA for semantic projection.",
-        "Team system integrates clustering with K-means, Gaussian mixtures and HDBSCAN, and uses farthest-point sampling and maximal marginal relevance.",
-        "The team system integrates a FastAPI/Next.js interface, vector storage and summary-generation options."
+        "The team pipeline retrieves news articles, converts text to dense sentence embeddings and stores vectors in ChromaDB. Cosine similarity provides a geometric basis for semantic search and article relevance.",
+        "The system offers UMAP, t-SNE and a custom PCA implementation. The PCA code centers the embedding matrix, computes its singular value decomposition and projects each article onto the leading right singular vectors, providing an interpretable linear alternative to nonlinear projections.",
+        "The clustering module includes a custom K-means implementation that alternates nearest-centroid assignment with centroid updates, alongside Gaussian mixture models, HDBSCAN and other clustering options. This provides different approaches to partitioning and identifying structure in the data.",
+        "The team also implemented farthest-point sampling to select diverse articles and maximal marginal relevance to balance relevance with redundancy. The FastAPI backend exposes these capabilities to a Next.js interface, with cluster-summary generation and a local summarization fallback."
       ],
-      "limitations": "No verified quality or latency benchmarks are reported. Component-level individual attribution has not been established in the supplied archive.",
+      "limitations": "This describes the team implementation; individual component ownership is not established in the supplied repository. Semantic clusters and two-dimensional projections are exploratory, not validated ground truth. No quality or latency benchmarks have been independently established.",
       "evidence": "Cosmic Ostriches repository · README and backend/ml implementation",
       "links": [
         {
@@ -326,21 +364,27 @@ window.PORTFOLIO_CONTENT = {
       "id": "backprop",
       "group": "dl",
       "category": "Neural network fundamentals",
-      "title": "Neural network training from first principles",
-      "summary": "Implemented a multi-layer neural network with analytical gradient computation and regularized objectives in NumPy.",
+      "title": "Neural Networks and Backpropagation with NumPy",
+      "summary": "Implemented forward propagation, sigmoid cross-entropy and analytical gradients for a multilayer neural network in NumPy. Used the chain rule to compute backpropagation explicitly and supplied the objective and gradients to SciPy for optimization.",
       "tags": [
         "NumPy",
         "Backpropagation",
         "Optimization"
       ],
       "methods": [
-        "Implement sigmoid forward propagation and loss.",
-        "Derive and implement layerwise gradients and L2 regularization.",
-        "Use SciPy numerical optimization to explore parameter fitting."
+        "I represented each layer with a weight matrix including bias parameters, and reshaped a flattened parameter vector into those matrices for optimization. The forward pass computes successive affine transformations and sigmoid activations.",
+        "I implemented a one-hot classification objective using per-output sigmoid cross-entropy and added an L2 penalty that excludes bias weights. This let me examine how regularization changes the objective independently of network depth.",
+        "I applied the chain rule layer by layer, propagating output errors backward through transposed weight matrices and sigmoid derivatives. I accumulated outer products of error and activation vectors to construct the gradients, including regularization terms.",
+        "I passed the objective and analytical gradient to SciPy’s optimizer to fit the network, rather than relying on a deep-learning framework to differentiate the model."
       ],
-      "limitations": "The original evaluation used fitting data and the optimization run requires convergence checks; held-out generalization is not established.",
+      "limitations": "This extends a provided coursework implementation. The unregularized backpropagation function retains a regularization term in its cost, and the fitting run did not establish optimizer convergence or held-out generalization. Further gradient checks and independent evaluation are needed.",
       "evidence": "DL & LLMs · HW1 Problem 4 · cells 27–31",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1t-csZDP1zf7J_sClPe6sOVg4WFlxJAjm"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -349,8 +393,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "gru",
       "group": "dl",
       "category": "Sequence modeling",
-      "title": "Attention-based recurrent dialogue models",
-      "summary": "Investigated attention-equipped recurrent encoder–decoder models and training diagnostics.",
+      "title": "GRU Dialogue Models with Attention",
+      "summary": "Extended a PyTorch dialogue model built around a GRU encoder and Luong attention. Added Weights & Biases sweeps to study how learning rate, optimizer choice, teacher forcing and gradient clipping affect training.",
       "tags": [
         "GRU",
         "Attention",
@@ -358,12 +402,19 @@ window.PORTFOLIO_CONTENT = {
         "PyTorch"
       ],
       "methods": [
-        "Configure recurrent dialogue models with attention.",
-        "Inspect training loss across configurations."
+        "The starting architecture uses a GRU encoder and Luong-style attention decoder. Variable-length dialogue pairs are tokenized, padded and masked so that padded target positions do not contribute to the negative log-likelihood loss.",
+        "I worked with the provided attention mechanisms that score encoder states against the decoder state, form an attention-weighted context vector and combine it with recurrent output for next-token prediction.",
+        "I extended the training loop to support Weights & Biases sweeps, logging the training loss and saving the lowest-loss checkpoint for each run. I varied learning rate, optimizer choice, teacher-forcing ratio, gradient clipping and the decoder learning-rate multiplier.",
+        "I used the greedy decoder and saved checkpoints to inspect generated replies and examine training behavior across configurations."
       ],
-      "limitations": "Training losses alone do not establish conversational quality.",
+      "limitations": "The GRU and attention architecture comes from the supplied tutorial; the experiment extends its training and logging workflow. Checkpoint selection uses training loss, which is not an independent measure of dialogue quality or generalization.",
       "evidence": "DL & LLMs · HW2 Question 1",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1236QebmymVtv0wFupVOSLKNJIX4BYNof"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -372,23 +423,29 @@ window.PORTFOLIO_CONTENT = {
       "id": "retrieval",
       "group": "systems",
       "category": "Retrieval engineering",
-      "title": "Hybrid sparse–dense retrieval",
-      "summary": "Explored lexical and embedding-based retrieval, document chunking and diversified search.",
+      "title": "Hybrid Retrieval with BM25 and Dense Embeddings",
+      "summary": "Built a document retrieval pipeline over Wikipedia passages using MiniLM embeddings, ChromaDB and BM25. Explored how lexical and semantic search can work together, and used maximal marginal relevance (MMR) to select relevant passages with less redundancy.",
       "tags": [
         "BM25",
         "ChromaDB",
         "MiniLM",
-        "MPNet",
-        "MMR"
+        "MMR",
+        "t-SNE"
       ],
       "methods": [
-        "Index documents with sentence embeddings; compare similarity and MMR search.",
-        "Implement hybrid ranking using lexical BM25 and dense similarity.",
-        "Explore chunk-size and embedding-model choices."
+        "I collected Wikipedia documents across different subject areas, segmented them into overlapping character-based chunks and indexed their MiniLM sentence embeddings in Chroma. I preserved topic metadata to make retrieved passages easier to inspect.",
+        "I compared nearest-neighbor similarity search with maximal marginal relevance, which balances relevance to the query against redundancy among selected passages. I also varied chunk size and retrieval depth and implemented timing and topic-diversity measurements.",
+        "I built a BM25 index over the chunk text and implemented a hybrid ranking function. The function converts vector-store distances using 1 / (1 + distance), combines that score with BM25 using a weighted sum and sorts passages by the combined score.",
+        "I used t-SNE to visualize embedding geometry and set up a comparison intended to explore MiniLM and MPNet embeddings."
       ],
-      "limitations": "Small educational query set; no standardized retrieval benchmark or production relevance claim.",
+      "limitations": "The MPNet comparison incorrectly passes the MiniLM embedding object to the second index; it cannot establish a model comparison. The hybrid score components are not calibrated to comparable scales, and the example output loop prints an earlier result set. Relevance and latency require controlled evaluation.",
       "evidence": "DL & LLMs · HW3 Problem 2",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1yKxDxmEYTFrpLjF-QoxOQ8626WXb0hmf"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -397,8 +454,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "scaling",
       "group": "systems",
       "category": "GPU computing",
-      "title": "Training workload and scaling analysis",
-      "summary": "Investigated batch-size-dependent training behavior and analytical scaling trade-offs.",
+      "title": "GPU Training Performance and Scaling Analysis",
+      "summary": "Profiled ResNet-18 training in PyTorch to study how batch size affects runtime and GPU memory. Used CUDA-synchronized timing for the training workload and separately modeled multi-GPU scaling and communication costs analytically.",
       "tags": [
         "PyTorch",
         "GPU memory",
@@ -406,12 +463,27 @@ window.PORTFOLIO_CONTENT = {
         "Scaling"
       ],
       "methods": [
-        "Time training under varying batch sizes and observe memory limits.",
-        "Analyze throughput scaling under modeled hardware configurations."
+        "I set up a ResNet-18 training workload with CIFAR-10 data loaders and SGD with momentum. I varied batch size and reinitialized the model and optimizer for each configuration to define comparable workloads.",
+        "I wrote separate timing routines for the per-batch computation path and total epoch duration. The computation-path timer uses CUDA synchronization around device transfers, forward propagation, backpropagation and optimizer updates to account for asynchronous GPU execution.",
+        "I used a warm-up epoch before recording a subsequent epoch time and tracked memory-allocation failures as batch sizes increased. The code also exposes PyTorch DataParallel as an optional configuration.",
+        "In separate analytical exercises, I modeled epoch time, throughput and scaling efficiency from specified communication and computation costs, and compared synchronous updates with asynchronous worker completion times."
       ],
-      "limitations": "Large GPU-count calculations are analytical, not measured distributed-training runs. No general hardware capacity or speedup claim.",
+      "limitations": "The recorded GPU timings are not a validated multi-GPU scaling benchmark. Analytical GPU-count scenarios are calculations based on assignment assumptions, not measured cluster runs. Timing and memory observations are hardware- and workload-specific.",
       "evidence": "DL & LLMs · HW2 Questions 3–5",
-      "links": [],
+      "links": [
+        {
+          "label": "Colab · HW2 Q3",
+          "url": "https://colab.research.google.com/drive/1NFj8vA0jthwG0zILnDHOUeXjcpdZl4Q0"
+        },
+        {
+          "label": "Colab · HW2 Q4",
+          "url": "https://colab.research.google.com/drive/1pPQjYKGwstrgpwKu-dblfVcpx9iR1pMN"
+        },
+        {
+          "label": "Colab · HW2 Q5",
+          "url": "https://colab.research.google.com/drive/1KxsHQ_tx9y9djPibKdj0hxRmz4Isc5hS"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -420,8 +492,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "fairness",
       "group": "ml",
       "category": "Responsible ML",
-      "title": "Fairness-constrained clinical prediction",
-      "summary": "Investigated classification trade-offs in hospital readmission prediction with fairness-aware methods.",
+      "title": "Fairness-Aware ML for Hospital Readmission",
+      "summary": "Trained random forest classifiers for hospital readmission prediction and used Fairlearn to examine how errors vary across groups. Explored class weighting, adversarial debiasing and equalized-odds threshold optimization to study the trade-off between predictive performance and fairness.",
       "tags": [
         "Random forest",
         "Fairlearn",
@@ -429,12 +501,19 @@ window.PORTFOLIO_CONTENT = {
         "Threshold optimization"
       ],
       "methods": [
-        "Train baseline and reweighted random forests; inspect recall and group-specific metrics.",
-        "Evaluate fairness interventions and threshold-based postprocessing."
+        "I prepared a hospital readmission classification dataset and trained baseline and class-weighted random forests. I used Fairlearn MetricFrame to examine overall accuracy, precision, recall and error rates alongside metrics disaggregated by the sensitive attribute.",
+        "I compared baseline and tuned configurations across random train/test splits to inspect variation in false-negative and false-positive rates, demographic parity and equalized odds metrics.",
+        "I configured Fairlearn’s adversarial classifier with separate predictor and adversary networks, varying the fairness penalty to study the interaction between prediction and demographic-parity constraints.",
+        "I implemented equalized-odds postprocessing using ThresholdOptimizer with the fitted random forest’s probabilities, optimizing balanced accuracy subject to its fairness constraint. This changes the decision rule rather than retraining the underlying forest."
       ],
-      "limitations": "Class imbalance and clinical relevance require more extensive evaluation. This is an educational experiment, not a clinically validated prediction system.",
+      "limitations": "The dataset is imbalanced and the experiment does not establish clinical utility. Fairness metrics reflect the chosen sensitive attribute and evaluation setup; satisfying one metric does not imply overall fairness. Postprocessing was fitted on training predictions rather than a separate calibration set.",
       "evidence": "Responsible Data Science · HW1",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/11ygYEjdFDeeD6vstAqXbOh5vGX9WANUq"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -443,20 +522,27 @@ window.PORTFOLIO_CONTENT = {
       "id": "shap",
       "group": "ml",
       "category": "Interpretability",
-      "title": "SHAP-informed feature analysis",
-      "summary": "Explored attribution-guided feature removal for text classification using TF-IDF and a linear classifier.",
+      "title": "Text Classifier Interpretability with SHAP",
+      "summary": "Used SHAP to examine why a TF-IDF-based text classifier makes particular predictions. Ranked vocabulary terms associated with misclassified examples and implemented a feature-removal experiment to investigate their influence on the model.",
       "tags": [
         "SHAP",
         "TF-IDF",
         "Feature selection"
       ],
       "methods": [
-        "Inspect SHAP contributions on misclassified documents.",
-        "Use attribution patterns to identify candidate features for removal and refit a classifier."
+        "I converted documents into TF-IDF features and fitted an SGDClassifier with logistic loss. The sparse representation makes it possible to connect classifier behavior to individual vocabulary terms.",
+        "I used SHAP’s LinearExplainer with the training feature matrix as the background and examined waterfall plots for individual documents to understand how terms contributed to the model’s output.",
+        "For misclassified examples, I aggregated the occurrence count and absolute attribution magnitude of terms whose contribution aligned with the incorrect predicted class. I ranked candidate features by their accumulated attribution weight.",
+        "I removed selected columns from the sparse feature matrices, refitted the classifier and set up before-and-after explanations to investigate how the feature removal affected the model’s behavior."
       ],
-      "limitations": "Feature selection used errors from the test set. An independent evaluation split is needed to assess the effect of feature removal.",
+      "limitations": "Candidate feature removal was guided by errors on the test set and then evaluated on that same set. This introduces test-set leakage. A separate feature-selection split and untouched final test set are required before reporting any improvement.",
       "evidence": "Responsible Data Science · HW2 Problem 3 · cells 11, 17, 22, 30–32",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1r_RJvdykdL-NU7IH7-j48_8pZ6a0sNMQ"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -465,20 +551,26 @@ window.PORTFOLIO_CONTENT = {
       "id": "metrics",
       "group": "math",
       "category": "Evaluation algorithms",
-      "title": "Sequence evaluation with dynamic programming",
-      "summary": "Implemented longest-common-subsequence computations and explored ROUGE-style summary evaluation.",
+      "title": "ROUGE-L Text Evaluation with Dynamic Programming",
+      "summary": "Implemented longest common subsequence (LCS) scoring from scratch to compute ROUGE-L-style precision, recall and F-scores. Extended the experiment to sentence-level summary matching and set up comparisons with an existing ROUGE library.",
       "tags": [
         "Dynamic programming",
         "LCS",
         "ROUGE"
       ],
       "methods": [
-        "Construct dynamic programming tables for LCS.",
-        "Compute LCS-based precision and recall and explore sentence-level aggregation."
+        "I constructed a dynamic programming table for the longest common subsequence of reference and predicted token sequences. Matching tokens extend the diagonal subproblem; nonmatching tokens take the maximum of the adjacent subproblems.",
+        "I used the LCS length to compute overlap precision relative to the prediction length and recall relative to the reference length, then combined them using a configurable F-beta expression. Empty sequences and zero-overlap cases are handled explicitly.",
+        "I experimented with sentence-level aggregation by splitting summaries into sentences and selecting the maximum pairwise LCS match for each reference sentence. I set up comparison calls against the rouge_score library on example summaries."
       ],
-      "limitations": "The custom sentence-level aggregation is not verified as equivalent to standard ROUGE-Lsum. No library-equivalence claim.",
+      "limitations": "The custom sentence aggregation can count overlapping predicted matches more than once and is not the standard union-LCS ROUGE-Lsum algorithm. It requires correction and edge-case testing before any library-equivalence claim.",
       "evidence": "DL & LLMs · HW5 Problem 2 · cells 18, 20, 24",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1bXl1joftU_hmtuDPRMpp8V5DGEHeglPG"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -487,8 +579,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "stat-learning",
       "group": "ml",
       "category": "Classical statistical learning",
-      "title": "Bias–variance, ensemble learning and classifier evaluation",
-      "summary": "Studied polynomial model complexity, ensemble methods and classifier evaluation.",
+      "title": "Bias–Variance, Ensemble Learning and Model Evaluation",
+      "summary": "Used repeated polynomial regression experiments to examine how model complexity affects bias and variance. Also investigated decision trees and boosting with scikit-learn, and used ROC and precision–recall curves to study classification across decision thresholds.",
       "tags": [
         "Regression",
         "AdaBoost",
@@ -497,12 +589,31 @@ window.PORTFOLIO_CONTENT = {
         "PR"
       ],
       "methods": [
-        "Simulate polynomial regression across datasets and estimate bias and variance.",
-        "Compare classifiers and inspect ROC and precision–recall metrics."
+        "I generated noisy observations from a known nonlinear function, fitted polynomial models across repeated noise realizations on fixed inputs and computed the squared bias and variance of their predictions on a fixed evaluation grid. This separates the effect of model complexity from irreducible observation noise.",
+        "I used scikit-learn preprocessing and model pipelines to compare decision trees and gradient boosting over training subsets of different sizes, recording model-fitting time and test predictions under a common evaluation setup.",
+        "I trained logistic regression and AdaBoost classifiers and used their prediction scores to construct ROC and precision–recall curves on a stratified train/test split. This examines model behavior across thresholds instead of relying on a single accuracy value.",
+        "I also calculated true-positive and false-positive rates, precision and recall from confusion-matrix counts to connect classifier evaluation back to the underlying definitions."
       ],
-      "limitations": "The regression error estimate uses a bias–variance decomposition including noise variance; independent generalization and model superiority are not established.",
+      "limitations": "These are educational experiments using specific datasets and configurations. The polynomial error calculation is a bias–variance estimate including noise rather than independently observed test MSE. No general model-superiority claim is made.",
       "evidence": "DL & LLMs · HW1 Problems 1–3, 5",
-      "links": [],
+      "links": [
+        {
+          "label": "Colab · Polynomial regression",
+          "url": "https://colab.research.google.com/drive/1Z7oMWRNA57ttGTuqZ_JV5rnoNClPoeOE"
+        },
+        {
+          "label": "Colab · Trees and boosting",
+          "url": "https://colab.research.google.com/drive/1WIa7lkV-1pSPqit148WBibkVA5G9vyK9"
+        },
+        {
+          "label": "Colab · ROC and PR analysis",
+          "url": "https://colab.research.google.com/drive/1jzwW3nQomarHXtcnMvujpGDrmdAM9fCO"
+        },
+        {
+          "label": "Colab · Classification metrics",
+          "url": "https://colab.research.google.com/drive/1NjexaH3n40Ale6N1qGmP0nfY9AF4A6xl"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -511,8 +622,8 @@ window.PORTFOLIO_CONTENT = {
       "id": "privacy",
       "group": "ml",
       "category": "Data reliability",
-      "title": "Missingness, synthetic data and statistical fidelity",
-      "summary": "Investigated how missingness and synthetic-data generation interact with data properties and fairness.",
+      "title": "Missing Data and Synthetic Data Evaluation",
+      "summary": "Investigated how different missing-data mechanisms and imputation strategies affect model evaluation across groups. In a separate experiment, used DataSynthesizer and statistical measures including KL divergence and mutual information to assess whether synthetic data preserves properties of the original data.",
       "tags": [
         "MCAR",
         "MAR",
@@ -521,12 +632,23 @@ window.PORTFOLIO_CONTENT = {
         "Statistical tests"
       ],
       "methods": [
-        "Explore missingness mechanisms and imputation strategies.",
-        "Generate synthetic data and examine distributional similarity using statistical measures."
+        "Using a law-school dataset, I explored missing completely at random, missing at random and missing not at random scenarios. I trained classifiers after deletion or imputation and compared the resulting evaluation workflows using overall and group-specific metrics.",
+        "In separate MLP experiments, I used a training-fitted standardization pipeline and varied model initialization seeds and train/test split seeds independently to examine variability in group-level evaluation.",
+        "In a separate synthetic-data experiment, I used DataSynthesizer’s random, independent-attribute and correlated-attribute generation modes. I varied its privacy-budget and dependency-model settings to examine how they influence synthetic data construction.",
+        "I implemented statistical fidelity checks using descriptive statistics, Kolmogorov–Smirnov statistics for numerical features, KL divergence for categorical distributions and comparisons of pairwise mutual information to inspect preservation of feature dependencies."
       ],
-      "limitations": "No formal end-to-end privacy guarantee, robustness or production data quality claim.",
+      "limitations": "Missingness mechanisms and synthetic-data settings are exercise-specific. Statistical similarity does not establish downstream utility or privacy. No independently verified end-to-end differential privacy guarantee is claimed.",
       "evidence": "Responsible Data Science · HW2 Problem 2; HW3 Problem 3",
-      "links": [],
+      "links": [
+        {
+          "label": "Colab · Missing data",
+          "url": "https://colab.research.google.com/drive/1O_l8-a_jcXJwZYBuMhv3gZ9N0p1BvxDY"
+        },
+        {
+          "label": "Colab · Synthetic data",
+          "url": "https://colab.research.google.com/drive/19JTdOxOx-nsChgavdKhPatHbzRx50n69"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -535,20 +657,35 @@ window.PORTFOLIO_CONTENT = {
       "id": "agents",
       "group": "dl",
       "category": "LLM applications",
-      "title": "Tool use and extractive question answering",
-      "summary": "Explored pretrained extractive QA, prompting strategies and ReAct-style tool integration.",
+      "title": "Extractive Question Answering and LLM Tool Use",
+      "summary": "Explored how BERT extracts answers from a passage by inspecting start and end token logits. Also built a LangChain ReAct-style agent that can call search, comparison and analysis tools, with a Streamlit interface for testing the workflow.",
       "tags": [
         "BERT",
         "ReAct",
         "Prompting"
       ],
       "methods": [
-        "Inspect BERT token-level answer-span predictions.",
-        "Configure tool-using agent demonstrations and explore prompting approaches."
+        "For extractive QA, I used a pretrained BERT question-answering model and tokenizer to encode question–context pairs. I inspected start and end logits, selected token indices and extracted the corresponding token span, examining how WordPiece tokenization affects the returned text.",
+        "I experimented with prompting and external tools using OpenAI model calls, including a calculator and web-search interface for tasks that can benefit from additional information or computation.",
+        "I defined Search, Compare and Analyze tools for a LangChain ReAct-style agent. The comparison tool validates structured item/category input, and the analysis tool summarizes the comparison through a separate prompt chain.",
+        "I configured bounded agent iterations and parsing-error handling, and created a simple Streamlit interface for interacting with the tool-enabled workflow."
       ],
-      "limitations": "Educational examples, not a standardized reasoning benchmark.",
+      "limitations": "The QA extraction uses independent start/end argmax decisions rather than constrained joint span scoring. Agent tests are small demonstrations; correct tool selection, factual grounding and reasoning quality have not been established on a standardized benchmark.",
       "evidence": "DL & LLMs · HW2 Questions 2, 6; HW5 Problem 1",
-      "links": [],
+      "links": [
+        {
+          "label": "Colab · Extractive QA",
+          "url": "https://colab.research.google.com/drive/1C1q8OG3yUIWl1Ve8a0gzLCKZuRZQcgH2"
+        },
+        {
+          "label": "Colab · Prompting strategies",
+          "url": "https://colab.research.google.com/drive/1-sLkiU1urC1cKvZHNcu2IcoAygkEyjHj"
+        },
+        {
+          "label": "Colab · ReAct tool integration",
+          "url": "https://colab.research.google.com/drive/1V0dt1v1aYdnJjkK2cGYMlN1lSsIA70gn"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
@@ -557,20 +694,27 @@ window.PORTFOLIO_CONTENT = {
       "id": "compute",
       "group": "math",
       "category": "Scaling laws · computation",
-      "title": "Compute-optimal pretraining analysis",
-      "summary": "Analyzed compute-constrained language-model scaling relationships.",
+      "title": "Compute-Optimal LLM Pretraining and Scaling Laws",
+      "summary": "Analyzed the Kaplan and Chinchilla scaling laws to understand how a fixed training-compute budget can be divided between model parameters and training tokens. Examined published IsoFLOP relationships and the assumptions behind their compute-optimal recommendations.",
       "tags": [
         "Scaling laws",
-        "Compute budgets",
-        "Numerical analysis"
+        "IsoFLOP analysis",
+        "Compute budgets"
       ],
       "methods": [
-        "Explore relationships between model size, training data and computational budget.",
-        "Calculate implications of the specified scaling-law model."
+        "I read Hoffmann et al.’s Training Compute-Optimal Large Language Models, focusing on the IsoFLOP analysis and its reported power-law relationships between optimal parameter count, training-token count and compute budget.",
+        "I compared the reported scaling exponents with Kaplan et al.’s earlier findings, examining how different assumptions about compute allocation lead to different recommendations for model size and dataset size.",
+        "I used the paper’s compute-budget tables to compare Gopher’s training configuration with the corresponding compute-optimal estimate and examined the matched-compute Gopher–Chinchilla comparison.",
+        "I analyzed the implications of the reported scaling relationships for much larger models, distinguishing parameter count from the data and computational resources required to train a model under the study’s assumptions."
       ],
-      "limitations": "Analytical coursework; no large-scale pretraining run.",
+      "limitations": "This is a literature-based mathematical analysis, not a new scaling-law fit or pretraining experiment. The conclusions are specific to the cited study and its training regime; no large-scale training result is attributed to me.",
       "evidence": "DL & LLMs · HW3 Problem 3",
-      "links": [],
+      "links": [
+        {
+          "label": "Google Colab notebook",
+          "url": "https://colab.research.google.com/drive/1nQvtFfW9xXMPa4Y13UbICQY6zmr8kvMc"
+        }
+      ],
       "role": null,
       "status": "COURSEWORK",
       "evidenceType": "Google Colab"
