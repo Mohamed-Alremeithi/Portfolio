@@ -41,3 +41,10 @@ Use the GitHub web editor, github.dev, or a local editor and Git. Commit and pus
 Send the current `content.js` when asking for text/project changes, or the current four-file source folder (ZIP) for layout and feature changes. Review diffs before committing. Never include secrets, API keys or private data in any published files.
 
 The original coursework entries are retained as drafts. Check all claims and fill real links before professional use. This is a client-side static site, not a CMS or authenticated admin panel.
+
+## v0.14 expertise update
+Edit `expertise.domains[].groups` in `content.js` to change the method groups and their tags. Edit `expertise.stack` to maintain the tool inventory. The updated index and stylesheet support the grouped layout. RL, autoencoders and PPO are marked as foundations rather than project implementations. All project data is unchanged.
+
+## v0.15 expertise update
+
+The three expertise cards use a single ordered `tags` array each. Edit `expertise.domains` in `content.js` to reorder or update the tags. The technical stack and all projects are unchanged. Replace `content.js`, `index.html` and `styles.css` together when upgrading from v0.14.

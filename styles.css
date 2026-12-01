@@ -4,3 +4,11 @@
 
 /* Additional styles for editable lists and links. */
 .community-list{display:grid;gap:12px}.contact-labels a{padding:8px 11px;border:1px solid var(--line);font:11px var(--mono);border-radius:4px;color:var(--accent)}.contact-labels a:hover{border-color:var(--accent)}[hidden]{display:none!important}#detailResults{white-space:pre-line}.community-list:empty{display:none}
+
+/* Expertise only: technical stack styling. */
+#expertise .stack-title{font-size:18px;letter-spacing:-.02em;margin:24px 0 10px}
+#expertise .stack{margin-top:0}
+#expertise .stack-row{grid-template-columns:minmax(115px,135px) minmax(0,1fr)}
+#expertise .stack-row span{overflow-wrap:anywhere}
+#expertise .stack-row:last-child{border-bottom:0}
+@media(max-width:650px){#expertise .stack-row{grid-template-columns:95px minmax(0,1fr)}}
