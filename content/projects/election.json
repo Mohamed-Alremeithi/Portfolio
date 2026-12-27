@@ -1,0 +1,33 @@
+{
+  "group": "systems",
+  "category": "Applied LLM systems",
+  "title": "Multi-Tool LLM Agent for Election Analysis",
+  "summary": "Co-developed an LLM agent that answers election-related questions using structured data and web search. Built time-aware search tools, the FastAPI bridge and the Next.js interface for a system designed to explore different approaches to tool routing.",
+  "tags": [
+    "FastAPI",
+    "Next.js",
+    "Web retrieval",
+    "Tool use",
+    "RAG"
+  ],
+  "methods": [
+    "My web-search implementation separates time-sensitive news queries from general fact lookups. I added temporal-intent detection, query normalization and alternative search queries so that the retrieval path can respond to the information requested.",
+    "For recent-news queries, I implemented RSS parsing, publication-date filtering and relevance ranking using query terms. General search uses DuckDuckGo and Wikipedia retrieval paths, with fallback behavior and formatted source information.",
+    "I developed the Next.js frontend and FastAPI bridge. The API defines structured request and response models and exposes the agent through a chat endpoint, including response content and chart references, separating the user interface from the Python agent backend.",
+    "The wider team system integrates structured election-data querying, retrieval and tool-based reasoning. It implements multiple orchestration configurations, including fixed routing, dynamic ReAct-style routing and plan-and-execute, with a shared benchmark framework for comparing them."
+  ],
+  "limitations": "The orchestration and benchmark are team-level work. Repository benchmark documentation conflicts with saved evaluation outputs; no benchmark percentages are reported. The system’s answers depend on the reliability and completeness of its tools and source data.",
+  "evidence": "Election Agent repository · README member contributions, tools, API and benchmark source",
+  "links": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/YardenMorad2003/election-agent"
+    }
+  ],
+  "role": "Documented contributions: operational web-search and web-search tools; Next.js frontend and FastAPI bridge; joint milestone paper writing.",
+  "status": "TEAM PROJECT",
+  "evidenceType": "GitHub",
+  "visibility": "published",
+  "order": 70,
+  "favoriteRank": 6
+}

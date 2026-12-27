@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-content-management",
+  "version": "0.7.0",
+  "private": true,
+  "scripts": { "build": "node scripts/build.mjs", "dev": "node scripts/dev.mjs", "test": "node --test scripts/build.test.mjs" },
+  "engines": { "node": ">=20" }
+}

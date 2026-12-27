@@ -1,0 +1,38 @@
+{
+  "profile": {
+    "name": "Mohamed Alremeithi",
+    "eyebrow": "NYU Courant · Mathematics & Data Science",
+    "headline": [
+      "Mathematics.",
+      "Machine learning.",
+      "Deep learning."
+    ],
+    "intro": "Exploring the mathematical foundations of intelligent systems — from probability and optimization to neural networks, representation learning, and the engineering of learning algorithms.",
+    "pageTitle": "Mohamed Alremeithi — Mathematics × Machine Learning",
+    "description": "Mohamed Alremeithi — mathematics, machine learning and deep learning. Selected technical work and research interests."
+  },
+  "facts": [
+    {
+      "label": "Academic focus",
+      "value": "Mathematics & Data Science"
+    },
+    {
+      "label": "Primary domain",
+      "value": "ML / Deep Learning"
+    },
+    {
+      "label": "Research direction",
+      "value": "Mathematical ML"
+    }
+  ],
+  "showFacts": true,
+  "showVisual": true,
+  "primaryAction": {
+    "label": "Explore technical work",
+    "target": "work"
+  },
+  "secondaryAction": {
+    "label": "Technical background",
+    "target": "expertise"
+  }
+}

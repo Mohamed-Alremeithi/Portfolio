@@ -1,0 +1,24 @@
+{
+  "heading": {
+    "title": "About me",
+    "description": "Bridging rigorous mathematics and empirical machine learning."
+  },
+  "paragraphs": [
+    "I study **Mathematics and Data Science at New York University**, with a particular interest in the mathematical structures underlying modern machine learning and deep learning.",
+    "My academic training spans real analysis, linear algebra, probability, mathematical statistics, numerical analysis, and abstract algebra. On the computational side, I work with neural networks, language model adaptation, statistical learning, efficient retrieval, and model evaluation.",
+    "I'm interested in going beyond using models as black boxes: understanding why learning algorithms work, how their representations emerge, and how mathematical insights can inform better architectures and training procedures."
+  ],
+  "photo": {
+    "src": "/assets/profile.webp",
+    "alt": "Portrait of Mohamed Alremeithi"
+  },
+  "showResearch": false,
+  "researchLabel": "Research interests · exploratory",
+  "researchTitle": "Questions I want to understand",
+  "interests": [
+    "Optimization dynamics and generalization in deep networks",
+    "Geometry of learned representations",
+    "Probability, statistics and learning theory",
+    "Mathematical structure and symmetries in neural architectures"
+  ]
+}

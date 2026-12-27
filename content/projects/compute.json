@@ -1,0 +1,31 @@
+{
+  "group": "math",
+  "category": "Scaling laws · computation",
+  "title": "Compute-Optimal LLM Pretraining and Scaling Laws",
+  "summary": "Analyzed the Kaplan and Chinchilla scaling laws to understand how a fixed training-compute budget can be divided between model parameters and training tokens. Examined published IsoFLOP relationships and the assumptions behind their compute-optimal recommendations.",
+  "tags": [
+    "Scaling laws",
+    "IsoFLOP analysis",
+    "Compute budgets"
+  ],
+  "methods": [
+    "I read Hoffmann et al.’s Training Compute-Optimal Large Language Models, focusing on the IsoFLOP analysis and its reported power-law relationships between optimal parameter count, training-token count and compute budget.",
+    "I compared the reported scaling exponents with Kaplan et al.’s earlier findings, examining how different assumptions about compute allocation lead to different recommendations for model size and dataset size.",
+    "I used the paper’s compute-budget tables to compare Gopher’s training configuration with the corresponding compute-optimal estimate and examined the matched-compute Gopher–Chinchilla comparison.",
+    "I analyzed the implications of the reported scaling relationships for much larger models, distinguishing parameter count from the data and computational resources required to train a model under the study’s assumptions."
+  ],
+  "limitations": "This is a literature-based mathematical analysis, not a new scaling-law fit or pretraining experiment. The conclusions are specific to the cited study and its training regime; no large-scale training result is attributed to me.",
+  "evidence": "DL & LLMs · HW3 Problem 3",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1nQvtFfW9xXMPa4Y13UbICQY6zmr8kvMc"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 190,
+  "favoriteRank": 0
+}

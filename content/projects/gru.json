@@ -1,0 +1,32 @@
+{
+  "group": "dl",
+  "category": "Sequence modeling",
+  "title": "GRU Dialogue Models with Attention",
+  "summary": "Extended a PyTorch dialogue model built around a GRU encoder and Luong attention. Added Weights & Biases sweeps to study how learning rate, optimizer choice, teacher forcing and gradient clipping affect training.",
+  "tags": [
+    "GRU",
+    "Attention",
+    "Seq2seq",
+    "PyTorch"
+  ],
+  "methods": [
+    "The starting architecture uses a GRU encoder and Luong-style attention decoder. Variable-length dialogue pairs are tokenized, padded and masked so that padded target positions do not contribute to the negative log-likelihood loss.",
+    "I worked with the provided attention mechanisms that score encoder states against the decoder state, form an attention-weighted context vector and combine it with recurrent output for next-token prediction.",
+    "I extended the training loop to support Weights & Biases sweeps, logging the training loss and saving the lowest-loss checkpoint for each run. I varied learning rate, optimizer choice, teacher-forcing ratio, gradient clipping and the decoder learning-rate multiplier.",
+    "I used the greedy decoder and saved checkpoints to inspect generated replies and examine training behavior across configurations."
+  ],
+  "limitations": "The GRU and attention architecture comes from the supplied tutorial; the experiment extends its training and logging workflow. Checkpoint selection uses training loss, which is not an independent measure of dialogue quality or generalization.",
+  "evidence": "DL & LLMs · HW2 Question 1",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1236QebmymVtv0wFupVOSLKNJIX4BYNof"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 100,
+  "favoriteRank": 0
+}

@@ -1,0 +1,28 @@
+{
+  "heading": {
+    "title": "Education",
+    "description": "A foundation in both theoretical mathematics and computational methods."
+  },
+  "entries": [
+    {
+      "period": "Undergraduate studies\nExpected Dec 2026",
+      "institution": "New York University",
+      "degree": "Mathematics & Data Science · Courant Institute",
+      "description": "Joint major with coursework in proof-based mathematics, statistics, machine learning, and deep learning.",
+      "courses": [
+        {
+          "title": "Pure mathematics",
+          "description": "Calculus I–III, discrete mathematics, linear algebra, real analysis, abstract algebra"
+        },
+        {
+          "title": "Applied mathematics",
+          "description": "Probability, mathematical statistics, numerical analysis"
+        },
+        {
+          "title": "Data science & AI",
+          "description": "Fundamentals of Machine Learning, Introduction to Deep Learning & LLMs, Responsible Data Science, Software Development"
+        }
+      ]
+    }
+  ]
+}

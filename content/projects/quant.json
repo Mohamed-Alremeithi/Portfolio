@@ -1,0 +1,32 @@
+{
+  "group": "systems",
+  "category": "Numerical ML · model compression",
+  "title": "Simulated INT8 Quantization of a CNN",
+  "summary": "Implemented the arithmetic behind INT8 quantization in PyTorch using a CNN trained on CIFAR-10. The implementation handles weight scaling, activation profiling, requantization between layers and bias scaling explicitly, rather than relying on a quantization library.",
+  "tags": [
+    "PyTorch",
+    "INT8 simulation",
+    "Activation profiling",
+    "Numerical precision"
+  ],
+  "methods": [
+    "I started with a trained convolutional network and implemented symmetric maximum-absolute-value scaling for convolutional and fully connected weights. For a nonzero tensor W, I used s = 127 / max|W|, then rounded sW and clipped the values to the signed INT8 range. I handled the all-zero case separately.",
+    "I collected input and intermediate activation values using forward hooks on training samples. These profiles determine the initial input scale and the requantization scale at each subsequent layer, taking preceding weight and activation scales into account.",
+    "I constructed a quantized forward pass that rescales, rounds and clips intermediate values between layers. Forward pre-hooks check that inputs remain integer-valued and within the permitted range, making numerical assumptions explicit in the implementation.",
+    "I also studied a network with a final-layer bias, scaling that bias into the corresponding accumulator units and checking signed INT32 bounds. I set up separate CIFAR-10 test evaluations for baseline and quantized variants."
+  ],
+  "limitations": "This is simulated quantization: integer-valued weights and activations remain in floating-point tensors, and layers use floating-point operations. Actual integer kernels, memory savings and hardware acceleration were not established. The bias experiment uses a separate model.",
+  "evidence": "DL & LLMs · HW3 Problem 4 · cells 6, 13, 21–23, 26, 31–33, 35–42",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1R2d3xzBjxxYWyUahc-innNfGVaT28tmv"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 30,
+  "favoriteRank": 3
+}

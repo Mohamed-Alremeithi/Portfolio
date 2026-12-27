@@ -1,0 +1,32 @@
+{
+  "group": "ml",
+  "category": "Responsible ML",
+  "title": "Fairness-Aware ML for Hospital Readmission",
+  "summary": "Trained random forest classifiers for hospital readmission prediction and used Fairlearn to examine how errors vary across groups. Explored class weighting, adversarial debiasing and equalized-odds threshold optimization to study the trade-off between predictive performance and fairness.",
+  "tags": [
+    "Random forest",
+    "Fairlearn",
+    "Equalized odds",
+    "Threshold optimization"
+  ],
+  "methods": [
+    "I prepared a hospital readmission classification dataset and trained baseline and class-weighted random forests. I used Fairlearn MetricFrame to examine overall accuracy, precision, recall and error rates alongside metrics disaggregated by the sensitive attribute.",
+    "I compared baseline and tuned configurations across random train/test splits to inspect variation in false-negative and false-positive rates, demographic parity and equalized odds metrics.",
+    "I configured Fairlearn’s adversarial classifier with separate predictor and adversary networks, varying the fairness penalty to study the interaction between prediction and demographic-parity constraints.",
+    "I implemented equalized-odds postprocessing using ThresholdOptimizer with the fitted random forest’s probabilities, optimizing balanced accuracy subject to its fairness constraint. This changes the decision rule rather than retraining the underlying forest."
+  ],
+  "limitations": "The dataset is imbalanced and the experiment does not establish clinical utility. Fairness metrics reflect the chosen sensitive attribute and evaluation setup; satisfying one metric does not imply overall fairness. Postprocessing was fitted on training predictions rather than a separate calibration set.",
+  "evidence": "Responsible Data Science · HW1",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/11ygYEjdFDeeD6vstAqXbOh5vGX9WANUq"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 130,
+  "favoriteRank": 0
+}

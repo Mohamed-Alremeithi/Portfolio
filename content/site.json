@@ -1,0 +1,44 @@
+{
+  "sections": [
+    {
+      "enabled": true,
+      "_block": "hero"
+    },
+    {
+      "enabled": true,
+      "navLabel": "About",
+      "kicker": "profile",
+      "_block": "about"
+    },
+    {
+      "enabled": true,
+      "navLabel": "Expertise",
+      "kicker": "technical foundations",
+      "_block": "expertise"
+    },
+    {
+      "enabled": true,
+      "navLabel": "Projects",
+      "kicker": "selected technical work",
+      "_block": "work"
+    },
+    {
+      "enabled": true,
+      "navLabel": "Education",
+      "kicker": "academic background",
+      "_block": "education"
+    },
+    {
+      "enabled": true,
+      "navLabel": "Leadership",
+      "kicker": "beyond technical work",
+      "_block": "community"
+    },
+    {
+      "enabled": true,
+      "navLabel": "Contact",
+      "kicker": "connect",
+      "_block": "contact"
+    }
+  ]
+}

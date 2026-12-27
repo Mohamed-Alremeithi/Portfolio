@@ -1,0 +1,9 @@
+{
+  "heading": {
+    "title": "Projects & experiments",
+    "description": "Selected work across machine learning, deep learning and computational systems. Explore the technical approach, tools and limitations behind each project."
+  },
+  "projectNote": "Coursework and collaborative projects. Technical approaches, limitations and evidence are included in each project.",
+  "favoriteLimit": 8,
+  "pageSize": 12
+}

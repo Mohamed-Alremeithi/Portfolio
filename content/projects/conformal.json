@@ -1,0 +1,32 @@
+{
+  "group": "ml",
+  "category": "Statistical ML · uncertainty",
+  "title": "Uncertainty Quantification with Conformal Prediction",
+  "summary": "Applied split conformal prediction to image classification and implemented conformalized neural quantile regression in Keras. Used separate calibration and test sets to study prediction sets, interval coverage and width, including calibration across age groups.",
+  "tags": [
+    "Conformal prediction",
+    "Quantile regression",
+    "Keras",
+    "Calibration"
+  ],
+  "methods": [
+    "For multiclass classification, I used saved pretrained ResNet-152 softmax probabilities and separated them into calibration and test sets. I defined the nonconformity score as one minus the probability assigned to the true class and used a finite-sample-adjusted calibration quantile to construct prediction sets.",
+    "For regression, I used the MEPS utilization target and trained a shared neural network with separate lower- and upper-quantile outputs using pinball loss. I split the data into training, calibration and test subsets, fitting the feature standardizer on training data only.",
+    "I calibrated the predicted intervals using the maximum of the lower-bound and upper-bound residuals on the calibration set. The resulting quantile correction adjusts both interval endpoints; evaluation considers empirical coverage together with mean interval width on held-out observations.",
+    "I extended the procedure to age-group-specific calibration and separately trained group models, investigating how the choice of calibration population changes the uncertainty-estimation problem."
+  ],
+  "limitations": "The experiments use a single data split. Finite-sample marginal coverage is conditional on the assumptions of the conformal procedure, including exchangeability. Neither individual conditional coverage nor reliability under distribution shift is established.",
+  "evidence": "Responsible Data Science · HW3 Questions 1–2 · cells 11–19, 27–34, 39–44",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1tVFJOSoHR3OyIS2oeHosYofTpebGthVo"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 50,
+  "favoriteRank": 5
+}

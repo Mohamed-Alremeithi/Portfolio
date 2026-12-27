@@ -1,0 +1,79 @@
+{
+  "heading": {
+    "title": "Areas of expertise",
+    "description": "Mathematical foundations, applied machine learning and deep learning, from learning algorithms and neural architectures to LLM post-training, retrieval and inference."
+  },
+  "domains": [
+    {
+      "label": "01 / THEORY",
+      "symbol": "∀ ε > 0",
+      "title": "Mathematics",
+      "description": "Proof-based mathematics with an emphasis on the mathematical structures, statistical principles and numerical methods underlying machine learning and deep learning.",
+      "tags": [
+        "Linear & Abstract Algebra",
+        "Multivariable Calculus",
+        "Probability Theory",
+        "Mathematical Statistics",
+        "Real Analysis",
+        "Numerical Analysis"
+      ]
+    },
+    {
+      "label": "02 / STATISTICAL LEARNING",
+      "symbol": "𝔼[ℓ(y, f(x))]",
+      "title": "Machine learning",
+      "description": "My interest in machine learning lies in understanding how and why models learn, exploring their underlying mathematical structures, and translating that understanding into practice.",
+      "tags": [
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Reinforcement Learning",
+        "Ensemble Methods",
+        "Clustering & Dimensionality Reduction",
+        "Representation Learning"
+      ]
+    },
+    {
+      "label": "03 / NEURAL SYSTEMS",
+      "symbol": "∇_θ ℒ",
+      "title": "Deep learning & LLMs",
+      "description": "Mathematical and computational foundations of deep learning, with an emphasis on neural network architectures, optimization, LLM post-training, efficient inference and applied AI systems.",
+      "tags": [
+        "CNN, RNN & Seq2Seq",
+        "Attention & Transformers",
+        "Fine-tuning (LoRA, PEFT)",
+        "RLHF (PPO) & DPO",
+        "Quantization",
+        "LLM Benchmarking",
+        "Semantic & Hybrid Retrieval (HNSW, BM25, MMR)",
+        "Agentic AI (ReAct, Tool Development)"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "label": "Languages",
+      "value": "Python · C++ · Swift · JavaScript / TypeScript"
+    },
+    {
+      "label": "ML / numerical",
+      "value": "PyTorch · scikit-learn · TensorFlow / Keras · NumPy · SciPy · pandas · UMAP · NetworkX"
+    },
+    {
+      "label": "LLM tooling",
+      "value": "Hugging Face Transformers · TRL · PEFT · Unsloth · bitsandbytes · LangChain"
+    },
+    {
+      "label": "Retrieval",
+      "value": "ChromaDB · Sentence Transformers · BM25 · HNSW-inspired search · MMR"
+    },
+    {
+      "label": "Evaluation",
+      "value": "BLEU / ROUGE · ROC-AUC · TTFT / ITL · Token Throughput · MMLU / GAIA / LLMPerf (studied) · Weights & Biases · SHAP · Fairlearn"
+    },
+    {
+      "label": "Infrastructure",
+      "value": "vLLM · GPU training · Data / model parallelism (concepts) · NYU Greene HPC"
+    }
+  ],
+  "stackTitle": "Technical stack"
+}
