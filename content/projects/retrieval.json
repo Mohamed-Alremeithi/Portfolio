@@ -1,0 +1,33 @@
+{
+  "group": "systems",
+  "category": "Retrieval engineering",
+  "title": "Hybrid Retrieval with BM25 and Dense Embeddings",
+  "summary": "Built a document retrieval pipeline over Wikipedia passages using MiniLM embeddings, ChromaDB and BM25. Explored how lexical and semantic search can work together, and used maximal marginal relevance (MMR) to select relevant passages with less redundancy.",
+  "tags": [
+    "BM25",
+    "ChromaDB",
+    "MiniLM",
+    "MMR",
+    "t-SNE"
+  ],
+  "methods": [
+    "I collected Wikipedia documents across different subject areas, segmented them into overlapping character-based chunks and indexed their MiniLM sentence embeddings in Chroma. I preserved topic metadata to make retrieved passages easier to inspect.",
+    "I compared nearest-neighbor similarity search with maximal marginal relevance, which balances relevance to the query against redundancy among selected passages. I also varied chunk size and retrieval depth and implemented timing and topic-diversity measurements.",
+    "I built a BM25 index over the chunk text and implemented a hybrid ranking function. The function converts vector-store distances using 1 / (1 + distance), combines that score with BM25 using a weighted sum and sorts passages by the combined score.",
+    "I used t-SNE to visualize embedding geometry and set up a comparison intended to explore MiniLM and MPNet embeddings."
+  ],
+  "limitations": "The MPNet comparison incorrectly passes the MiniLM embedding object to the second index; it cannot establish a model comparison. The hybrid score components are not calibrated to comparable scales, and the example output loop prints an earlier result set. Relevance and latency require controlled evaluation.",
+  "evidence": "DL & LLMs · HW3 Problem 2",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1yKxDxmEYTFrpLjF-QoxOQ8626WXb0hmf"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 110,
+  "favoriteRank": 0
+}

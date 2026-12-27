@@ -1,0 +1,34 @@
+{
+  "group": "dl",
+  "category": "LLM post-training · alignment",
+  "title": "Preference Fine-Tuning of Qwen3-14B with DPO",
+  "summary": "Fine-tuned Qwen3-14B on pairs of preferred and rejected YouTube titles using Direct Preference Optimization (DPO), an alternative to conventional PPO-based reinforcement learning from human feedback (RLHF). Used 4-bit model loading and LoRA adapters through Unsloth and TRL on an NVIDIA H100 without updating the base weights.",
+  "tags": [
+    "Qwen3",
+    "DPO",
+    "LoRA",
+    "Unsloth",
+    "TRL",
+    "H100"
+  ],
+  "methods": [
+    "I used a dataset of YouTube-title preferences, where each prompt is paired with a preferred and a rejected title. This gives the training objective an explicit comparison between two responses to the same input.",
+    "I loaded Qwen3-14B with 4-bit quantized base weights and attached rank-32 LoRA adapters to the query, key, value and output projections in attention, as well as the gate, up and down projections in the feed-forward blocks. Only the adapter parameters were optimized.",
+    "I configured TRL’s DPO trainer to favor chosen over rejected responses relative to a reference policy, with β = 0.15 and precomputed reference log probabilities. DPO reformulates a KL-regularized RLHF objective as a preference-classification loss, avoiding a separately trained reward model and an explicit reinforcement learning loop.",
+    "To manage training memory on an H100 GPU, I used gradient checkpointing, mixed precision and gradient accumulation. I inspected trainable parameter counts, logged training diagnostics and examined example generations."
+  ],
+  "limitations": "The original evaluation split fell back to the training split because the validation set was named valid. Independent preference evaluation is still required. Quantized parameter accounting also needs reconciliation before reporting trainable-parameter ratios. No quality or efficiency gains are claimed.",
+  "evidence": "DL & LLMs · HW4 Problem 3 · cells 12, 17, 20–21, 32, 44–45",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1nwwgbWHhzUyaeBbnPl3OrhFbPMToGaoU"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 10,
+  "favoriteRank": 1
+}

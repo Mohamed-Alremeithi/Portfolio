@@ -1,0 +1,32 @@
+{
+  "group": "systems",
+  "category": "Inference engineering · profiling",
+  "title": "LLM Inference Benchmarking with vLLM",
+  "summary": "Built a benchmarking tool for OPT-125M using vLLM to understand how inference workloads affect runtime. Varied the number of requests and input and output sequence lengths, measuring generation time and aggregate token throughput.",
+  "tags": [
+    "vLLM",
+    "OPT-125M",
+    "PyTorch",
+    "Benchmarking"
+  ],
+  "methods": [
+    "I represented each request as a prompt with a target input length and output-token budget. A synthetic workload generator uses the tokenizer to construct prompts of controlled length, allowing request count and sequence length to be varied systematically.",
+    "I configured the vLLM engine for OPT-125M, exposing tensor parallelism, GPU memory utilization and the maximum number of batched tokens as configurable parameters. The harness submits groups of requests with deterministic sampling and a generation-token limit.",
+    "I timed the generation call separately from engine initialization, counted input tokens with the tokenizer and output tokens from generated sequences, and calculated aggregate token throughput as total processed tokens divided by elapsed time.",
+    "I organized workload sweeps into tabular records so that request volume, input length and generation limits could be studied independently. The focus is on measurement design and the computational behavior of inference, not a claimed runtime optimization."
+  ],
+  "limitations": "Synthetic prompts, one recorded timing per configuration and no standardized warm-up limit comparability. The submitted request count is not necessarily vLLM’s internal batch size. The metric combines input and output tokens; separate prefill/decode measurements and repeated trials are needed for stronger claims.",
+  "evidence": "DL & LLMs · HW4 Problem 2 · cells 9, 11, 14, 16, 18, 20–21",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1mhbUTWjeIhOh_H5I9mUSvYjNEFEtsEE6"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 20,
+  "favoriteRank": 2
+}

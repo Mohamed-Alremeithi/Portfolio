@@ -1,0 +1,30 @@
+{
+  "group": "math",
+  "category": "Evaluation algorithms",
+  "title": "ROUGE-L Text Evaluation with Dynamic Programming",
+  "summary": "Implemented longest common subsequence (LCS) scoring from scratch to compute ROUGE-L-style precision, recall and F-scores. Extended the experiment to sentence-level summary matching and set up comparisons with an existing ROUGE library.",
+  "tags": [
+    "Dynamic programming",
+    "LCS",
+    "ROUGE"
+  ],
+  "methods": [
+    "I constructed a dynamic programming table for the longest common subsequence of reference and predicted token sequences. Matching tokens extend the diagonal subproblem; nonmatching tokens take the maximum of the adjacent subproblems.",
+    "I used the LCS length to compute overlap precision relative to the prediction length and recall relative to the reference length, then combined them using a configurable F-beta expression. Empty sequences and zero-overlap cases are handled explicitly.",
+    "I experimented with sentence-level aggregation by splitting summaries into sentences and selecting the maximum pairwise LCS match for each reference sentence. I set up comparison calls against the rouge_score library on example summaries."
+  ],
+  "limitations": "The custom sentence aggregation can count overlapping predicted matches more than once and is not the standard union-LCS ROUGE-Lsum algorithm. It requires correction and edge-case testing before any library-equivalence claim.",
+  "evidence": "DL & LLMs · HW5 Problem 2 · cells 18, 20, 24",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1bXl1joftU_hmtuDPRMpp8V5DGEHeglPG"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 150,
+  "favoriteRank": 0
+}

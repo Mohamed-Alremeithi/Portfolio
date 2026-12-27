@@ -1,0 +1,34 @@
+{
+  "group": "ml",
+  "category": "Applied ML",
+  "title": "Semantic News Clustering and Exploration",
+  "summary": "Co-developed a news exploration application that maps articles by meaning rather than keywords alone. The team combined sentence embeddings and ChromaDB with PCA, UMAP, clustering and diverse article retrieval, exposing the pipeline through an interactive interface.",
+  "tags": [
+    "Sentence Transformers",
+    "PCA",
+    "UMAP",
+    "HDBSCAN",
+    "MMR",
+    "ChromaDB"
+  ],
+  "methods": [
+    "The team pipeline retrieves news articles, converts text to dense sentence embeddings and stores vectors in ChromaDB. Cosine similarity provides a geometric basis for semantic search and article relevance.",
+    "The system offers UMAP, t-SNE and a custom PCA implementation. The PCA code centers the embedding matrix, computes its singular value decomposition and projects each article onto the leading right singular vectors, providing an interpretable linear alternative to nonlinear projections.",
+    "The clustering module includes a custom K-means implementation that alternates nearest-centroid assignment with centroid updates, alongside Gaussian mixture models, HDBSCAN and other clustering options. This provides different approaches to partitioning and identifying structure in the data.",
+    "The team also implemented farthest-point sampling to select diverse articles and maximal marginal relevance to balance relevance with redundancy. The FastAPI backend exposes these capabilities to a Next.js interface, with cluster-summary generation and a local summarization fallback."
+  ],
+  "limitations": "This describes the team implementation; individual component ownership is not established in the supplied repository. Semantic clusters and two-dimensional projections are exploratory, not validated ground truth. No quality or latency benchmarks have been independently established.",
+  "evidence": "Cosmic Ostriches repository · README and backend/ml implementation",
+  "links": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/kd2657/cosmic-ostriches"
+    }
+  ],
+  "role": "Named team co-author; component-level attribution pending confirmation.",
+  "status": "TEAM PROJECT",
+  "evidenceType": "GitHub",
+  "visibility": "published",
+  "order": 80,
+  "favoriteRank": 8
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Research. Engineering. Collaboration.",
+  "description": "Interested in opportunities at the intersection of mathematical machine learning and deep learning.",
+  "links": [
+    {
+      "label": "GitHub",
+      "detail": "Mohamed-Alremeithi",
+      "icon": "github",
+      "url": "https://github.com/Mohamed-Alremeithi"
+    },
+    {
+      "label": "Email",
+      "detail": "m.alremeithi@nyu.edu",
+      "icon": "email",
+      "url": "mailto:m.alremeithi@nyu.edu"
+    }
+  ],
+  "copyright": "© 2026 Mohamed Alremeithi",
+  "version": "Portfolio / v0.2"
+}

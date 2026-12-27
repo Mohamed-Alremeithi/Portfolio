@@ -1,0 +1,45 @@
+{
+  "group": "ml",
+  "category": "Classical statistical learning",
+  "title": "Bias–Variance, Ensemble Learning and Model Evaluation",
+  "summary": "Used repeated polynomial regression experiments to examine how model complexity affects bias and variance. Also investigated decision trees and boosting with scikit-learn, and used ROC and precision–recall curves to study classification across decision thresholds.",
+  "tags": [
+    "Regression",
+    "AdaBoost",
+    "Decision trees",
+    "ROC",
+    "PR"
+  ],
+  "methods": [
+    "I generated noisy observations from a known nonlinear function, fitted polynomial models across repeated noise realizations on fixed inputs and computed the squared bias and variance of their predictions on a fixed evaluation grid. This separates the effect of model complexity from irreducible observation noise.",
+    "I used scikit-learn preprocessing and model pipelines to compare decision trees and gradient boosting over training subsets of different sizes, recording model-fitting time and test predictions under a common evaluation setup.",
+    "I trained logistic regression and AdaBoost classifiers and used their prediction scores to construct ROC and precision–recall curves on a stratified train/test split. This examines model behavior across thresholds instead of relying on a single accuracy value.",
+    "I also calculated true-positive and false-positive rates, precision and recall from confusion-matrix counts to connect classifier evaluation back to the underlying definitions."
+  ],
+  "limitations": "These are educational experiments using specific datasets and configurations. The polynomial error calculation is a bias–variance estimate including noise rather than independently observed test MSE. No general model-superiority claim is made.",
+  "evidence": "DL & LLMs · HW1 Problems 1–3, 5",
+  "links": [
+    {
+      "label": "Colab · Polynomial regression",
+      "url": "https://colab.research.google.com/drive/1Z7oMWRNA57ttGTuqZ_JV5rnoNClPoeOE"
+    },
+    {
+      "label": "Colab · Trees and boosting",
+      "url": "https://colab.research.google.com/drive/1WIa7lkV-1pSPqit148WBibkVA5G9vyK9"
+    },
+    {
+      "label": "Colab · ROC and PR analysis",
+      "url": "https://colab.research.google.com/drive/1jzwW3nQomarHXtcnMvujpGDrmdAM9fCO"
+    },
+    {
+      "label": "Colab · Classification metrics",
+      "url": "https://colab.research.google.com/drive/1NjexaH3n40Ale6N1qGmP0nfY9AF4A6xl"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 160,
+  "favoriteRank": 0
+}

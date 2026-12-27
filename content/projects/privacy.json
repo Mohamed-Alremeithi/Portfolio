@@ -1,0 +1,37 @@
+{
+  "group": "ml",
+  "category": "Data reliability",
+  "title": "Missing Data and Synthetic Data Evaluation",
+  "summary": "Investigated how different missing-data mechanisms and imputation strategies affect model evaluation across groups. In a separate experiment, used DataSynthesizer and statistical measures including KL divergence and mutual information to assess whether synthetic data preserves properties of the original data.",
+  "tags": [
+    "MCAR",
+    "MAR",
+    "MNAR",
+    "Synthetic data",
+    "Statistical tests"
+  ],
+  "methods": [
+    "Using a law-school dataset, I explored missing completely at random, missing at random and missing not at random scenarios. I trained classifiers after deletion or imputation and compared the resulting evaluation workflows using overall and group-specific metrics.",
+    "In separate MLP experiments, I used a training-fitted standardization pipeline and varied model initialization seeds and train/test split seeds independently to examine variability in group-level evaluation.",
+    "In a separate synthetic-data experiment, I used DataSynthesizer’s random, independent-attribute and correlated-attribute generation modes. I varied its privacy-budget and dependency-model settings to examine how they influence synthetic data construction.",
+    "I implemented statistical fidelity checks using descriptive statistics, Kolmogorov–Smirnov statistics for numerical features, KL divergence for categorical distributions and comparisons of pairwise mutual information to inspect preservation of feature dependencies."
+  ],
+  "limitations": "Missingness mechanisms and synthetic-data settings are exercise-specific. Statistical similarity does not establish downstream utility or privacy. No independently verified end-to-end differential privacy guarantee is claimed.",
+  "evidence": "Responsible Data Science · HW2 Problem 2; HW3 Problem 3",
+  "links": [
+    {
+      "label": "Colab · Missing data",
+      "url": "https://colab.research.google.com/drive/1O_l8-a_jcXJwZYBuMhv3gZ9N0p1BvxDY"
+    },
+    {
+      "label": "Colab · Synthetic data",
+      "url": "https://colab.research.google.com/drive/19JTdOxOx-nsChgavdKhPatHbzRx50n69"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 170,
+  "favoriteRank": 0
+}

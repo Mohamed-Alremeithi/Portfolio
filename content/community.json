@@ -1,0 +1,28 @@
+{
+  "heading": {
+    "title": "Leadership & community",
+    "description": "Building communities alongside my academic and technical work."
+  },
+  "entries": [
+    {
+      "role": "CO-FOUNDER & PRESIDENT · STUDENT LEADERSHIP",
+      "organization": "UAE Society NYC",
+      "instagram": "https://www.instagram.com/uaesocietynyc/",
+      "description": "A cross-campus community connecting Emirati students and young professionals in New York through cultural exchange, academic collaboration, and professional networking.",
+      "highlights": [
+        {
+          "title": "Community building",
+          "description": "Connecting students across NYC universities and fostering a sense of belonging."
+        },
+        {
+          "title": "Programming & partnerships",
+          "description": "Coordinating cultural, social, and professional initiatives and collaborating with student organizations."
+        },
+        {
+          "title": "Organizational continuity",
+          "description": "Managing board coordination, student resources, and leadership transition."
+        }
+      ]
+    }
+  ]
+}

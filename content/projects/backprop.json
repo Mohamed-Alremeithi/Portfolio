@@ -1,0 +1,31 @@
+{
+  "group": "dl",
+  "category": "Neural network fundamentals",
+  "title": "Neural Networks and Backpropagation with NumPy",
+  "summary": "Implemented forward propagation, sigmoid cross-entropy and analytical gradients for a multilayer neural network in NumPy. Used the chain rule to compute backpropagation explicitly and supplied the objective and gradients to SciPy for optimization.",
+  "tags": [
+    "NumPy",
+    "Backpropagation",
+    "Optimization"
+  ],
+  "methods": [
+    "I represented each layer with a weight matrix including bias parameters, and reshaped a flattened parameter vector into those matrices for optimization. The forward pass computes successive affine transformations and sigmoid activations.",
+    "I implemented a one-hot classification objective using per-output sigmoid cross-entropy and added an L2 penalty that excludes bias weights. This let me examine how regularization changes the objective independently of network depth.",
+    "I applied the chain rule layer by layer, propagating output errors backward through transposed weight matrices and sigmoid derivatives. I accumulated outer products of error and activation vectors to construct the gradients, including regularization terms.",
+    "I passed the objective and analytical gradient to SciPy’s optimizer to fit the network, rather than relying on a deep-learning framework to differentiate the model."
+  ],
+  "limitations": "This extends a provided coursework implementation. The unregularized backpropagation function retains a regularization term in its cost, and the fitting run did not establish optimizer convergence or held-out generalization. Further gradient checks and independent evaluation are needed.",
+  "evidence": "DL & LLMs · HW1 Problem 4 · cells 27–31",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1t-csZDP1zf7J_sClPe6sOVg4WFlxJAjm"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 90,
+  "favoriteRank": 0
+}

@@ -70,3 +70,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   #contact .footer-main{grid-template-columns:minmax(0,1fr);gap:22px}
   #contact .footer-main .contact-labels{margin:0}
 }
+
+/* CMS-driven layout additions; the default portfolio styling is unchanged. */
+.hero.hero-no-visual{grid-template-columns:minmax(0,1fr)}
+.custom-prose{max-width:78ch;color:var(--muted);line-height:1.75;font-size:16px;white-space:pre-line}
+.custom-prose p{margin:0 0 1em}.custom-prose strong{color:var(--ink)}
+.about-bio p{white-space:pre-line}
+.project-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px;color:var(--muted);font:12px var(--mono)}
+.project-search input{flex:1;min-width:150px;max-width:420px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:11px;font:inherit}
+.project-pagination{display:flex;justify-content:center;align-items:center;gap:14px;margin:20px 0;color:var(--muted);font:12px var(--mono)}
+.project-pagination button:disabled{opacity:.4;cursor:default}

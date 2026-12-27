@@ -1,0 +1,587 @@
+# Pages CMS configuration. All website content lives under content/.
+media:
+  input: assets
+  output: /assets
+settings:
+  content:
+    merge: true
+content:
+- name: site
+  label: Website structure
+  type: file
+  path: content/site.json
+  operations: false
+  fields:
+  - name: sections
+    label: Sections (drag to reorder)
+    type: block
+    list: true
+    blocks:
+    - name: hero
+      label: Hero
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+    - name: about
+      label: About me
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+        default: About
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+        default: profile
+    - name: expertise
+      label: Expertise
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+        default: Expertise
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+        default: technical foundations
+    - name: work
+      label: Projects & experiments
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+        default: Projects
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+        default: selected technical work
+    - name: education
+      label: Education
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+        default: Education
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+        default: academic background
+    - name: community
+      label: Leadership & community
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+        default: Leadership
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+        default: beyond technical work
+    - name: contact
+      label: Contact
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+        default: Contact
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+        default: connect
+    - name: text
+      label: Custom text section
+      fields:
+      - name: enabled
+        label: Visible on website
+        type: boolean
+        default: true
+      - name: navLabel
+        label: Navigation label
+        type: string
+        description: Leave empty to omit from navigation.
+      - name: kicker
+        label: Section caption (after number)
+        type: string
+      - name: slug
+        label: Unique URL slug
+        type: string
+        required: true
+        description: Lowercase letters, digits and hyphens, e.g. writing.
+        pattern: ^[a-z][a-z0-9-]*$
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: paragraphs
+        label: Paragraphs
+        type: text
+        list: true
+        description: Use **bold** for emphasis.
+    description: Hide to retain content. Remove a built-in block to remove it from the page; add it again to restore it. Use Custom text section for new writing.
+- name: projects
+  label: Projects & experiments
+  type: collection
+  path: content/projects
+  format: json
+  filename: '{year}-{month}-{day}-{primary}.json'
+  subfolders: false
+  view:
+    primary: title
+    fields:
+    - title
+    - group
+    - visibility
+    - favoriteRank
+    - order
+    search:
+    - title
+    - summary
+    - tags
+    sort:
+    - title
+    - group
+    - visibility
+    - favoriteRank
+    - order
+    default:
+      sort: order
+      order: asc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: group
+    label: Filter category
+    type: select
+    options:
+      values:
+      - value: dl
+        label: Deep learning
+      - value: ml
+        label: Machine learning
+      - value: systems
+        label: Systems
+      - value: math
+        label: Mathematics
+    required: true
+  - name: category
+    label: Technical subtitle
+    type: string
+  - name: status
+    label: Project type (e.g. COURSEWORK, PERSONAL PROJECT)
+    type: string
+  - name: visibility
+    label: Website visibility
+    type: select
+    options:
+      values:
+      - published
+      - draft
+      - archived
+    default: draft
+    required: true
+  - name: order
+    label: Display order (smaller first)
+    type: number
+    default: 0
+  - name: favoriteRank
+    label: Favorite rank (0 = not featured)
+    type: number
+    default: 0
+  - name: summary
+    label: Summary
+    type: text
+    required: true
+  - name: tags
+    label: Tools and tags
+    type: string
+    list: true
+  - name: methods
+    label: Technical approach
+    type: text
+    list: true
+  - name: role
+    label: Individual contribution
+    type: text
+  - name: limitations
+    label: Limitations
+    type: text
+  - name: links
+    label: Source links
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+      required: true
+    - name: url
+      label: Url
+      type: string
+      required: true
+    list: true
+  - name: evidenceType
+    label: Evidence type
+    type: string
+  - name: evidence
+    label: Evidence / source notes
+    type: text
+- name: hero
+  label: Hero & SEO
+  type: file
+  path: content/hero.json
+  operations: false
+  fields:
+  - name: profile
+    label: Profile
+    type: object
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: eyebrow
+      label: Eyebrow
+      type: string
+    - name: headline
+      label: Headline lines
+      type: string
+      list: true
+    - name: intro
+      label: Introduction
+      type: text
+    - name: pageTitle
+      label: Browser / SEO title
+      type: string
+    - name: description
+      label: SEO description
+      type: text
+  - name: showVisual
+    label: Show mathematical illustration
+    type: boolean
+    default: true
+  - name: showFacts
+    label: Show facts strip
+    type: boolean
+    default: true
+  - name: facts
+    label: Facts
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: value
+      label: Value
+      type: text
+    list: true
+  - name: primaryAction
+    label: Primary button
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: target
+      label: Section anchor (e.g. work)
+      type: string
+  - name: secondaryAction
+    label: Secondary button
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: target
+      label: Section anchor (e.g. expertise)
+      type: string
+- name: about
+  label: About me
+  type: file
+  path: content/about.json
+  operations: false
+  fields:
+  - name: heading
+    label: Section heading
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: paragraphs
+    label: Biography paragraphs
+    type: text
+    list: true
+    description: Use **bold** to emphasize words. Add, delete or reorder paragraphs.
+  - name: photo
+    label: Portrait
+    type: object
+    fields:
+    - name: src
+      label: Portrait
+      type: image
+    - name: alt
+      label: Alternative text
+      type: string
+  - name: showResearch
+    label: Show research interests
+    type: boolean
+    default: true
+  - name: researchLabel
+    label: ResearchLabel
+    type: string
+  - name: researchTitle
+    label: ResearchTitle
+    type: string
+  - name: interests
+    label: Research interests
+    type: text
+    list: true
+- name: expertise
+  label: Expertise
+  type: file
+  path: content/expertise.json
+  operations: false
+  fields:
+  - name: heading
+    label: Section heading
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: domains
+    label: Expertise cards
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: symbol
+      label: Symbol
+      type: string
+    - name: title
+      label: Title
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: tags
+      label: Skills
+      type: string
+      list: true
+    list: true
+  - name: stackTitle
+    label: Technical stack title
+    type: string
+  - name: stack
+    label: Technical stack rows
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: value
+      label: Value
+      type: text
+    list: true
+- name: work
+  label: Project section settings
+  type: file
+  path: content/work.json
+  operations: false
+  fields:
+  - name: heading
+    label: Section heading
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: projectNote
+    label: Footnote
+    type: text
+  - name: favoriteLimit
+    label: Maximum favorites
+    type: number
+    default: 8
+  - name: pageSize
+    label: Projects per page
+    type: number
+    default: 12
+- name: education
+  label: Education
+  type: file
+  path: content/education.json
+  operations: false
+  fields:
+  - name: heading
+    label: Section heading
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: entries
+    label: Education entries
+    type: object
+    fields:
+    - name: period
+      label: Period
+      type: text
+    - name: institution
+      label: Institution
+      type: string
+    - name: degree
+      label: Degree
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: courses
+      label: Course groups
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      list: true
+    list: true
+- name: community
+  label: Leadership & community
+  type: file
+  path: content/community.json
+  operations: false
+  fields:
+  - name: heading
+    label: Section heading
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: entries
+    label: Leadership entries
+    type: object
+    fields:
+    - name: role
+      label: Role
+      type: string
+    - name: organization
+      label: Organization
+      type: string
+    - name: instagram
+      label: Instagram URL
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: highlights
+      label: Highlights
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      list: true
+    list: true
+- name: contact
+  label: Contact & footer
+  type: file
+  path: content/contact.json
+  operations: false
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: links
+    label: Contact links
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: detail
+      label: Detail
+      type: string
+    - name: icon
+      label: Icon
+      type: select
+      options:
+        values:
+        - github
+        - email
+        - link
+    - name: url
+      label: Url
+      type: string
+    list: true
+  - name: copyright
+    label: Copyright
+    type: string
+  - name: version
+    label: Version
+    type: string

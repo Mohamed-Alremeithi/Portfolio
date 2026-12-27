@@ -1,0 +1,40 @@
+{
+  "group": "systems",
+  "category": "GPU computing",
+  "title": "GPU Training Performance and Scaling Analysis",
+  "summary": "Profiled ResNet-18 training in PyTorch to study how batch size affects runtime and GPU memory. Used CUDA-synchronized timing for the training workload and separately modeled multi-GPU scaling and communication costs analytically.",
+  "tags": [
+    "PyTorch",
+    "GPU memory",
+    "Batch sizing",
+    "Scaling"
+  ],
+  "methods": [
+    "I set up a ResNet-18 training workload with CIFAR-10 data loaders and SGD with momentum. I varied batch size and reinitialized the model and optimizer for each configuration to define comparable workloads.",
+    "I wrote separate timing routines for the per-batch computation path and total epoch duration. The computation-path timer uses CUDA synchronization around device transfers, forward propagation, backpropagation and optimizer updates to account for asynchronous GPU execution.",
+    "I used a warm-up epoch before recording a subsequent epoch time and tracked memory-allocation failures as batch sizes increased. The code also exposes PyTorch DataParallel as an optional configuration.",
+    "In separate analytical exercises, I modeled epoch time, throughput and scaling efficiency from specified communication and computation costs, and compared synchronous updates with asynchronous worker completion times."
+  ],
+  "limitations": "The recorded GPU timings are not a validated multi-GPU scaling benchmark. Analytical GPU-count scenarios are calculations based on assignment assumptions, not measured cluster runs. Timing and memory observations are hardware- and workload-specific.",
+  "evidence": "DL & LLMs · HW2 Questions 3–5",
+  "links": [
+    {
+      "label": "Colab · HW2 Q3",
+      "url": "https://colab.research.google.com/drive/1NFj8vA0jthwG0zILnDHOUeXjcpdZl4Q0"
+    },
+    {
+      "label": "Colab · HW2 Q4",
+      "url": "https://colab.research.google.com/drive/1pPQjYKGwstrgpwKu-dblfVcpx9iR1pMN"
+    },
+    {
+      "label": "Colab · HW2 Q5",
+      "url": "https://colab.research.google.com/drive/1KxsHQ_tx9y9djPibKdj0hxRmz4Isc5hS"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 120,
+  "favoriteRank": 0
+}

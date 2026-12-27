@@ -1,0 +1,39 @@
+{
+  "group": "dl",
+  "category": "LLM applications",
+  "title": "Extractive Question Answering and LLM Tool Use",
+  "summary": "Explored how BERT extracts answers from a passage by inspecting start and end token logits. Also built a LangChain ReAct-style agent that can call search, comparison and analysis tools, with a Streamlit interface for testing the workflow.",
+  "tags": [
+    "BERT",
+    "ReAct",
+    "Prompting"
+  ],
+  "methods": [
+    "For extractive QA, I used a pretrained BERT question-answering model and tokenizer to encode question–context pairs. I inspected start and end logits, selected token indices and extracted the corresponding token span, examining how WordPiece tokenization affects the returned text.",
+    "I experimented with prompting and external tools using OpenAI model calls, including a calculator and web-search interface for tasks that can benefit from additional information or computation.",
+    "I defined Search, Compare and Analyze tools for a LangChain ReAct-style agent. The comparison tool validates structured item/category input, and the analysis tool summarizes the comparison through a separate prompt chain.",
+    "I configured bounded agent iterations and parsing-error handling, and created a simple Streamlit interface for interacting with the tool-enabled workflow."
+  ],
+  "limitations": "The QA extraction uses independent start/end argmax decisions rather than constrained joint span scoring. Agent tests are small demonstrations; correct tool selection, factual grounding and reasoning quality have not been established on a standardized benchmark.",
+  "evidence": "DL & LLMs · HW2 Questions 2, 6; HW5 Problem 1",
+  "links": [
+    {
+      "label": "Colab · Extractive QA",
+      "url": "https://colab.research.google.com/drive/1C1q8OG3yUIWl1Ve8a0gzLCKZuRZQcgH2"
+    },
+    {
+      "label": "Colab · Prompting strategies",
+      "url": "https://colab.research.google.com/drive/1-sLkiU1urC1cKvZHNcu2IcoAygkEyjHj"
+    },
+    {
+      "label": "Colab · ReAct tool integration",
+      "url": "https://colab.research.google.com/drive/1V0dt1v1aYdnJjkK2cGYMlN1lSsIA70gn"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 180,
+  "favoriteRank": 0
+}

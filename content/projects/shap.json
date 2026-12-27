@@ -1,0 +1,31 @@
+{
+  "group": "ml",
+  "category": "Interpretability",
+  "title": "Text Classifier Interpretability with SHAP",
+  "summary": "Used SHAP to examine why a TF-IDF-based text classifier makes particular predictions. Ranked vocabulary terms associated with misclassified examples and implemented a feature-removal experiment to investigate their influence on the model.",
+  "tags": [
+    "SHAP",
+    "TF-IDF",
+    "Feature selection"
+  ],
+  "methods": [
+    "I converted documents into TF-IDF features and fitted an SGDClassifier with logistic loss. The sparse representation makes it possible to connect classifier behavior to individual vocabulary terms.",
+    "I used SHAP’s LinearExplainer with the training feature matrix as the background and examined waterfall plots for individual documents to understand how terms contributed to the model’s output.",
+    "For misclassified examples, I aggregated the occurrence count and absolute attribution magnitude of terms whose contribution aligned with the incorrect predicted class. I ranked candidate features by their accumulated attribution weight.",
+    "I removed selected columns from the sparse feature matrices, refitted the classifier and set up before-and-after explanations to investigate how the feature removal affected the model’s behavior."
+  ],
+  "limitations": "Candidate feature removal was guided by errors on the test set and then evaluated on that same set. This introduces test-set leakage. A separate feature-selection split and untouched final test set are required before reporting any improvement.",
+  "evidence": "Responsible Data Science · HW2 Problem 3 · cells 11, 17, 22, 30–32",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1r_RJvdykdL-NU7IH7-j48_8pZ6a0sNMQ"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 140,
+  "favoriteRank": 0
+}

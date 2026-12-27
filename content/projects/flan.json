@@ -1,0 +1,33 @@
+{
+  "group": "dl",
+  "category": "Sequence modeling · adaptation",
+  "title": "FLAN-T5 Fine-Tuning: Full Parameters vs. LoRA",
+  "summary": "Built two training workflows for dialogue summarization on DialogSum: full fine-tuning of FLAN-T5 and parameter-efficient fine-tuning with LoRA. Set up beam-search generation and ROUGE evaluation to examine the trade-offs between updating all model weights and training adapters.",
+  "tags": [
+    "FLAN-T5",
+    "DialogSum",
+    "LoRA",
+    "PEFT",
+    "ROUGE"
+  ],
+  "methods": [
+    "I prepared DialogSum dialogue–summary pairs as supervised sequence-to-sequence examples, formatting each dialogue as a summarization instruction and tokenizing the target separately. Padding tokens in the targets are masked from the loss; training uses subsampled train and validation splits with a sequence-to-sequence data collator.",
+    "For full fine-tuning, I initialized a pretrained FLAN-T5 model and configured Hugging Face Trainer to update its parameters. For parameter-efficient adaptation, I attached rank-32 LoRA modules to the attention query and value projections and trained the adapters through a separate trainer.",
+    "I inspected the parameter counts to distinguish frozen base weights from trainable adapter weights. The two training configurations use different learning rates and epoch counts, so the experiment is a workflow comparison rather than a controlled ablation.",
+    "I implemented generation using beam search and a fixed output budget, then used human reference summaries and ROUGE evaluation to set up a comparison across model variants."
+  ],
+  "limitations": "The PEFT save cell calls the full-model trainer, so checkpoint provenance must be corrected. A course-provided ROUGE table is not evidence of my own training runs. Performance comparisons require regenerated predictions from verified checkpoints and a consistent evaluation protocol.",
+  "evidence": "DL & LLMs · HW4 Problem 1 · cells 30–36, 43–47, 52–59, 63, 70–74",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/11ReRmMBflN5OpOAnKGoKKTXArZVsP8l2"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 60,
+  "favoriteRank": 7
+}

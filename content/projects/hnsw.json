@@ -1,0 +1,32 @@
+{
+  "group": "ml",
+  "category": "Algorithms · vector search",
+  "title": "Approximate Nearest-Neighbor Search with HNSW-Inspired Graphs",
+  "summary": "Built a layered proximity graph in NumPy and NetworkX to search for nearby vectors without exhaustively scanning the index at query time. Used random layer assignment and greedy Euclidean-distance traversal, with brute-force search as a reference.",
+  "tags": [
+    "NumPy",
+    "NetworkX",
+    "ANN",
+    "Vector geometry"
+  ],
+  "methods": [
+    "I assigned each vector a random hierarchy height from a geometric distribution and represented each layer as a NetworkX graph. Higher layers contain fewer vectors, while the bottom layer contains the complete indexed set.",
+    "During insertion, I traversed existing graph neighbors using Euclidean distance and connected the inserted vector to nearby nodes within each of its layers. The final neighbor-selection step explicitly scans and sorts existing layer nodes.",
+    "For a query, I started at the top-layer entry point and repeatedly moved to a neighbor only when it reduced the distance to the query. I carried the resulting node into the next layer and recorded the traversal path for visualization and debugging.",
+    "I implemented exhaustive Euclidean nearest-neighbor search as a reference and designed a random-query experiment to investigate how the neighborhood-size parameter affects agreement with the exact search."
+  ],
+  "limitations": "The index uses exhaustive layer-wise candidate selection rather than canonical HNSW construction and uses greedy single-neighbor traversal rather than a full candidate-queue search. Experiments use a small two-dimensional synthetic dataset; large-scale recall, build time and query latency remain unverified.",
+  "evidence": "DL & LLMs · HW3 Problem 1 · cells 2, 5, 7, 9, 12, 20, 23",
+  "links": [
+    {
+      "label": "Google Colab notebook",
+      "url": "https://colab.research.google.com/drive/1cZwlGjaoDdysLtc5O9pdwUDGRDsSg_Dd"
+    }
+  ],
+  "role": null,
+  "status": "COURSEWORK",
+  "evidenceType": "Google Colab",
+  "visibility": "published",
+  "order": 40,
+  "favoriteRank": 4
+}
