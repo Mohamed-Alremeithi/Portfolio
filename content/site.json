@@ -1,44 +1,44 @@
 {
   "sections": [
     {
-      "_block": "hero",
-      "enabled": true
+      "enabled": false,
+      "_block": "hero"
     },
     {
-      "_block": "about",
       "enabled": true,
       "navLabel": "About",
-      "kicker": "profile"
+      "kicker": "profile",
+      "_block": "about"
     },
     {
-      "_block": "expertise",
       "enabled": true,
       "navLabel": "Expertise",
-      "kicker": "technical foundations"
+      "kicker": "technical foundations",
+      "_block": "expertise"
     },
     {
-      "_block": "work",
       "enabled": true,
       "navLabel": "Projects",
-      "kicker": "selected technical work"
+      "kicker": "selected technical work",
+      "_block": "work"
     },
     {
-      "_block": "education",
       "enabled": true,
       "navLabel": "Education",
-      "kicker": "academic background"
+      "kicker": "academic background",
+      "_block": "education"
     },
     {
-      "_block": "community",
       "enabled": true,
       "navLabel": "Leadership",
-      "kicker": "beyond technical work"
+      "kicker": "beyond technical work",
+      "_block": "community"
     },
     {
-      "_block": "contact",
       "enabled": true,
       "navLabel": "Contact",
-      "kicker": "connect"
+      "kicker": "connect",
+      "_block": "contact"
     }
   ]
 }
