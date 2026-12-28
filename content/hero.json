@@ -28,7 +28,7 @@
     "target": "work"
   },
   "secondaryAction": {
-    "label": "Get in touch",
-    "target": "expertise"
+    "label": "Contact",
+    "target": "contact"
   }
 }
