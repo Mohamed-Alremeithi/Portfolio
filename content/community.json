@@ -11,12 +11,16 @@
       "description": "I founded UAE Society NYC, a cross-campus community connecting Emirati students and young professionals in New York through cultural exchange, academic collaboration, and professional networking.",
       "highlights": [
         {
-          "title": "Community building",
-          "description": "Connecting individuals across NYC universities and fostering a sense of belonging."
+          "title": "Why",
+          "description": "To give Emirati students abroad a sense of belonging while encouraging them to engage with the world beyond their own community."
         },
         {
-          "title": "Programming & partnerships",
-          "description": "Coordinating cultural, social, and professional initiatives and collaborating with student organizations. "
+          "title": "How",
+          "description": "By building a cross-university community, creating shared experiences and connecting students with cultural, academic and professional opportunities."
+        },
+        {
+          "title": "What",
+          "description": "Cultural celebrations, social gatherings, youth diplomacy, institutional collaborations and professional development initiatives."
         }
       ]
     }
