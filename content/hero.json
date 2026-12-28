@@ -2,16 +2,12 @@
   "profile": {
     "name": "Mohamed Alremeithi",
     "eyebrow": "NYU Courant · Mathematics & Data Science",
-    "headline": [
-      "Mathematics",
-      " Machine Learning",
-      " Deep Learning"
-    ],
+    "headline": [],
     "intro": "()",
     "pageTitle": "Mohamed Alremeithi — Mathematics × Machine Learning",
     "description": "Mohamed Alremeithi — mathematics, machine learning and deep learning. Selected technical work and research interests."
   },
-  "showVisual": true,
+  "showVisual": false,
   "showFacts": false,
   "facts": [
     {
@@ -28,7 +24,7 @@
     }
   ],
   "primaryAction": {
-    "label": "Explore Portfolio",
+    "label": "My Portfolio",
     "target": "work"
   },
   "secondaryAction": {
