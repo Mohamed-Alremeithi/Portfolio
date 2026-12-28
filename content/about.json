@@ -4,10 +4,9 @@
     "description": ""
   },
   "paragraphs": [
-    "I study **Mathematics and Data Science at New York University**, with an interest in the mathematical structures underlying modern machine learning and deep learning.",
-    "My academic training spans real analysis, linear algebra, probability, mathematical statistics, numerical analysis, and abstract algebra. I work with neural networks, language model adaptation and alignment, AI agents, causal modeling, and model evaluation.",
-    "I was born and raised in Abu Dhabi and now live in New York City. I’m a Presidential Scholar through the UAE President’s Office (SCO) and a former SMSP Scholar. I also co-found and led the UAE Society NYC, a growing community of Emiratis and young professionals in New York City & the US East Coast.",
-    "You can find me making pourover coffee, solving Zelda dugeons, or taking film photos around the city."
+    "I study **Mathematics and Data Science at New York University**, with an interest in the mathematical structures underlying modern machine learning and deep learning.  I work with neural networks, language model training, adaptation and alignment, AI agents, causal modeling, and model evaluation.",
+    "I was born and raised in Abu Dhabi and now live in New York City. I’m a Presidential Scholar through the UAE President’s Office (SCO) and a former SMSP Scholar. I also co-founded and led the UAE Society NYC, a growing community of Emiratis and young professionals in New York City & the US East Coast.",
+    "You can find me making pour-over coffee, solving Zelda dungeons, or taking film photos around the city."
   ],
   "photo": {
     "src": "/assets/profile.webp",
