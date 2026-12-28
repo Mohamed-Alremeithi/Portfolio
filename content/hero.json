@@ -2,7 +2,9 @@
   "profile": {
     "name": "Mohamed Alremeithi",
     "eyebrow": "NYU Courant · Mathematics & Data Science",
-    "headline": [],
+    "headline": [
+      "MOHAMED ALREMEITHI"
+    ],
     "intro": "Exploring the mathematical foundations of intelligent systems — from probability and optimization to neural networks, representation learning, and the engineering of learning algorithms.",
     "pageTitle": "Mohamed Alremeithi — Mathematics × Machine Learning",
     "description": "Mohamed Alremeithi — mathematics, machine learning and deep learning. Selected technical work and research interests."
