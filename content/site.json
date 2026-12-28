@@ -37,7 +37,7 @@
     {
       "enabled": true,
       "navLabel": "Contact",
-      "kicker": "connect",
+      "kicker": "contact",
       "_block": "contact"
     }
   ]
