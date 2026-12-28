@@ -8,7 +8,7 @@
     "description": "Mohamed Alremeithi — mathematics, machine learning and deep learning. Selected technical work and research interests."
   },
   "showVisual": true,
-  "showFacts": true,
+  "showFacts": false,
   "facts": [
     {
       "label": "Academic focus",
@@ -24,11 +24,11 @@
     }
   ],
   "primaryAction": {
-    "label": "Explore technical work",
+    "label": "Portfolio",
     "target": "work"
   },
   "secondaryAction": {
-    "label": "Technical background",
+    "label": "Get in touch",
     "target": "expertise"
   }
 }
