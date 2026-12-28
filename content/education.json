@@ -11,8 +11,12 @@
       "description": "Joint major with coursework in proof-based mathematics, alongside applied machine learning, and deep learning.",
       "courses": [
         {
-          "title": "Pure & Applied mathematics",
-          "description": "Calculus I–III, discrete mathematics, linear algebra, real analysis, abstract algebra\n\nProbability, mathematical statistics, numerical analysis"
+          "title": "Pure mathematics",
+          "description": "Calculus I–III, discrete mathematics, linear algebra, real analysis, abstract algebra\n\n"
+        },
+        {
+          "title": "Applied mathematics",
+          "description": "Probability, mathematical statistics, numerical analysis"
         },
         {
           "title": "Data science & AI",
