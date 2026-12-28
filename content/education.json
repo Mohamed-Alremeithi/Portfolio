@@ -5,7 +5,7 @@
   },
   "entries": [
     {
-      "period": "Undergraduate studies\nNew York City\nExpected Jan 2027",
+      "period": "Undergraduate studies\nExpected Jan 2027",
       "institution": "New York University",
       "degree": "Mathematics & Data Science · Courant Institute & NYU Center for Data Science (CDS)",
       "description": "Joint major with coursework in proof-based mathematics, alongside applied machine learning, and deep learning.",
@@ -23,13 +23,6 @@
           "description": "Fundamentals of Machine Learning, Introduction to Deep Learning & LLMs, Responsible Data Science, Software Development, Causal Inference"
         }
       ]
-    },
-    {
-      "period": "Exchange Student\nSydney\nJan - Jun 2024",
-      "institution": "University of Sydney",
-      "degree": "Exchange Student ",
-      "description": "Exchange Student in Sydney",
-      "courses": []
     }
   ]
 }
