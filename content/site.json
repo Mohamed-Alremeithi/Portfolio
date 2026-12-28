@@ -1,7 +1,7 @@
 {
   "sections": [
     {
-      "enabled": false,
+      "enabled": true,
       "_block": "hero"
     },
     {
