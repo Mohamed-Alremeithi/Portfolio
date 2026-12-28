@@ -1,13 +1,13 @@
 {
   "heading": {
     "title": "Education",
-    "description": "A foundation in both theoretical mathematics and computational methods."
+    "description": ""
   },
   "entries": [
     {
-      "period": "Undergraduate studies\nExpected Dec 2026",
+      "period": "Undergraduate studies\nExpected Jan 2027",
       "institution": "New York University",
-      "degree": "Mathematics & Data Science · Courant Institute",
+      "degree": "Mathematics & Data Science · Courant Institute & NYU Center for Data Science",
       "description": "Joint major with coursework in proof-based mathematics, statistics, machine learning, and deep learning.",
       "courses": [
         {
